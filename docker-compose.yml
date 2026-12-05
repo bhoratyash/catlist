@@ -3,6 +3,7 @@ services:
     build: .
     container_name: catlist
     restart: unless-stopped
+    mem_limit: 512m
     env_file: .env
     environment:
       CACHE_DIR: /app/cache

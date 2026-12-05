@@ -3,11 +3,12 @@
 const fs = require("fs");
 const fsp = require("fs/promises");
 const path = require("path");
-const axios = require("axios");
 const sharp = require("sharp");
 
 const { POSTERS_DIR, BADGES_DIR, FALLBACKS_DIR } = require("../config/paths");
-const { details } = require("./tmdbService");
+const { details, tmdb } = require("./tmdbService");
+const { externalClient } = require("./httpClient");
+const { LruCache } = require("../utils/lruCache");
 
 const POSTER_WIDTH = 500;
 const POSTER_HEIGHT = 750;
@@ -28,7 +29,7 @@ const BADGES = {
 };
 
 const inFlight = new Map();
-const fallbackMemory = new Map();
+const fallbackMemory = new LruCache(1000);
 
 function fallbackFile(type, id) {
   return path.join(FALLBACKS_DIR, `${type}-${id}.json`);
@@ -179,15 +180,36 @@ async function ensureBadge(provider) {
 }
 
 async function downloadImage(url) {
-  const response = await axios.get(url, {
+  const response = await externalClient.get(url, {
     responseType: "arraybuffer",
-    timeout: 25000,
     headers: { Accept: "image/*" },
   });
   if (response.status !== 200) {
     throw new Error(`Image download failed with HTTP ${response.status}`);
   }
   return Buffer.from(response.data);
+}
+
+/** Immediate TMDB artwork fallback when OpenPosterDB times out or fails. */
+async function tmdbPosterBuffer(type, id, size = "w342") {
+  const media = type === "series" ? "tv" : "movie";
+  const detail = await tmdb(`/${media}/${id}`, { language: "en-US" }, { retries: 0 });
+  const url =
+    tmdbImage(detail.poster_path, size) ||
+    tmdbImage(detail.backdrop_path, size === "w342" ? "w780" : "original");
+  if (!url) throw new Error(`No TMDB artwork for ${type}/${id}`);
+  return downloadImage(url);
+}
+
+async function rowArtwork(type, id) {
+  try {
+    return await downloadImage(openPosterUrl(type, id));
+  } catch (error) {
+    console.warn(
+      `[poster] external artwork ${type}/${id} failed, using TMDB: ${error.message}`
+    );
+    return tmdbPosterBuffer(type, id, "w342");
+  }
 }
 
 /**
@@ -204,15 +226,27 @@ async function generateRowPoster({ id, type = "movie" }) {
   if (pending) return pending;
 
   const job = (async () => {
-    const artwork = await downloadImage(openPosterUrl(type, id));
+    let artwork = await rowArtwork(type, id);
     await fsp.mkdir(POSTERS_DIR, { recursive: true });
-    await sharp(artwork)
-      .resize(ROW_POSTER_WIDTH, ROW_POSTER_HEIGHT, {
-        fit: "cover",
-        position: "attention",
-      })
-      .jpeg({ quality: 80, mozjpeg: true })
-      .toFile(posterFile);
+    try {
+      await sharp(artwork)
+        .resize(ROW_POSTER_WIDTH, ROW_POSTER_HEIGHT, {
+          fit: "cover",
+          position: "attention",
+        })
+        .jpeg({ quality: 80, mozjpeg: true })
+        .toFile(posterFile);
+    } catch (error) {
+      // An upstream poster can return a non-image body; retry once with TMDB.
+      artwork = await tmdbPosterBuffer(type, id, "w342");
+      await sharp(artwork)
+        .resize(ROW_POSTER_WIDTH, ROW_POSTER_HEIGHT, {
+          fit: "cover",
+          position: "attention",
+        })
+        .jpeg({ quality: 80, mozjpeg: true })
+        .toFile(posterFile);
+    }
     return posterFile;
   })().finally(() => inFlight.delete(posterFile));
 
@@ -235,8 +269,8 @@ async function generateHeroPoster({ id, type = "movie", provider }) {
   const job = (async () => {
     const detail = await details(media, id);
     const sourceUrl =
-      tmdbImage(detail.poster_path, "w780") ||
-      tmdbImage(detail.backdrop_path, "w780");
+      tmdbImage(detail.poster_path, "w500") ||
+      tmdbImage(detail.backdrop_path, "original");
     if (!sourceUrl) throw new Error(`No artwork found for ${media}/${id}`);
 
     const [artwork, badge] = await Promise.all([

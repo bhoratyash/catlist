@@ -21,6 +21,7 @@ const cacheWorker = require("./services/cacheWorker");
 
 const PORT = Number(process.env.PORT) || 7000;
 const APP_DOMAIN = process.env.APP_DOMAIN || "localhost";
+const LOGO_FILE = path.join(__dirname, "../public/logo.png");
 
 const manifest = {
   id: "org.catlist.addon",
@@ -28,6 +29,7 @@ const manifest = {
   name: "Catlist",
   description:
     "Curated Indian and global OTT catalogs for Stremio & Nuvio — Top 10 India, Bollywood, Marathi, platform and genre rows with badged hero posters.",
+  logo: `https://${APP_DOMAIN}/logo.png`,
   types: ["movie", "series"],
   resources: ["catalog", "meta"],
   idPrefixes: ["tt", "tmdb:"],
@@ -107,6 +109,21 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use((req, res, next) => {
+  if (req.path.startsWith("/catalog/")) {
+    res.setHeader("Cache-Control", "public, max-age=300");
+  } else if (req.path.startsWith("/meta/")) {
+    res.setHeader("Cache-Control", "public, max-age=3600");
+  }
+  next();
+});
+
+app.get("/logo.png", (req, res) => {
+  res.setHeader("Cache-Control", "public, max-age=604800");
+  res.type("image/png");
+  return res.sendFile(LOGO_FILE);
+});
+
 app.get("/healthz", (req, res) => {
   res.json({
     status: "ok",
@@ -147,7 +164,7 @@ app.get("/hero-poster", async (req, res) => {
       type,
       provider: safeProvider,
     });
-    res.setHeader("Cache-Control", "public, max-age=604800, immutable");
+    res.setHeader("Cache-Control", "public, max-age=86400");
     res.type("image/jpeg");
     return res.sendFile(file);
   } catch (error) {
@@ -157,7 +174,7 @@ app.get("/hero-poster", async (req, res) => {
     const fallback = fallbackFor(type, String(id));
     const fallbackUrl = fallback && (fallback.poster || fallback.background);
     if (fallbackUrl) {
-      res.setHeader("Cache-Control", "public, max-age=3600");
+      res.setHeader("Cache-Control", "public, max-age=86400");
       return res.redirect(302, fallbackUrl);
     }
     return res.status(502).json({ error: "poster generation failed" });
@@ -176,12 +193,12 @@ app.get("/poster", async (req, res) => {
 
   try {
     const file = await generateRowPoster({ id: String(id), type });
-    res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+    res.setHeader("Cache-Control", "public, max-age=86400");
     res.type("image/jpeg");
     return res.sendFile(file);
   } catch (error) {
     console.error(`[poster] ${type}/${id}: ${error.message}`);
-    res.setHeader("Cache-Control", "public, max-age=3600");
+    res.setHeader("Cache-Control", "public, max-age=86400");
     return res.redirect(302, openPosterUrl(type, String(id)));
   }
 });
@@ -196,6 +213,7 @@ app.use((error, req, res, next) => {
 
 async function start() {
   await cacheWorker.ensureDirs();
+  await cacheWorker.pruneCaches();
   cacheWorker.startScheduler();
 
   app.listen(PORT, "0.0.0.0", () => {

@@ -1,19 +1,30 @@
 "use strict";
 
-const axios = require("axios");
+const { tmdbClient } = require("./httpClient");
 
 const API_BASES = [
   process.env.TMDB_API_BASE || "https://api.tmdb.org/3",
   "https://api.themoviedb.org/3",
 ];
 
-const client = axios.create({
-  timeout: 20000,
-  headers: { Accept: "application/json" },
-  validateStatus: () => true,
-});
-
 let preferredBase = 0;
+const TMDB_CONCURRENCY = 6;
+let activeRequests = 0;
+const requestQueue = [];
+
+async function withTmdbSlot(job) {
+  if (activeRequests >= TMDB_CONCURRENCY) {
+    await new Promise((resolve) => requestQueue.push(resolve));
+  }
+  activeRequests += 1;
+  try {
+    return await job();
+  } finally {
+    activeRequests -= 1;
+    const next = requestQueue.shift();
+    if (next) next();
+  }
+}
 
 function todayISO() {
   return new Intl.DateTimeFormat("en-CA", {
@@ -54,7 +65,9 @@ async function tmdb(pathname, params = {}, { retries = 2 } = {}) {
     for (let i = 0; i < API_BASES.length; i += 1) {
       const base = API_BASES[(preferredBase + i) % API_BASES.length];
       try {
-        const response = await client.get(`${base}${pathname}`, { params: query });
+        const response = await withTmdbSlot(() =>
+          tmdbClient.get(`${base}${pathname}`, { params: query })
+        );
         if (response.status === 200 && response.data) {
           preferredBase = API_BASES.indexOf(base);
           return response.data;

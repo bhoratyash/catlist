@@ -4,7 +4,6 @@ const crypto = require("crypto");
 const fs = require("fs");
 const fsp = require("fs/promises");
 const path = require("path");
-const axios = require("axios");
 const {
   findCatalog,
   HERO_QUERY,
@@ -21,6 +20,9 @@ const {
   todayISO,
 } = require("./tmdbService");
 const { CACHE_ROOT, SEARCH_DIR } = require("../config/paths");
+const { externalClient } = require("./httpClient");
+const { runWithConcurrency } = require("../utils/concurrency");
+const { LruCache } = require("../utils/lruCache");
 const providerService = require("./providerService");
 const {
   tmdbImage,
@@ -29,6 +31,7 @@ const {
   pickBackdrop,
   pickLogo,
   generateHeroPoster,
+  generateRowPoster,
   rememberFallback,
 } = require("./posterService");
 
@@ -122,7 +125,7 @@ const GENRE_NAMES = {
   10768: "War & Politics",
 };
 
-const curatedCache = new Map();
+const curatedCache = new LruCache(50);
 
 function genresFromIds(ids = []) {
   return ids.map((id) => GENRE_NAMES[id]).filter(Boolean);
@@ -344,15 +347,15 @@ async function buildHeroCatalog(def, skip) {
   const candidates = await heroCandidates(type);
   const enriched = [];
 
-  for (let i = 0; i < candidates.length; i += 8) {
-    const batch = candidates.slice(i, i + 8);
-    const resolved = await Promise.all(
-      batch.map(async (entry) => {
+  for (let i = 0; i < candidates.length; i += 6) {
+    const batch = candidates.slice(i, i + 6);
+    const resolved = await runWithConcurrency(
+      batch,
+      6,
+      async (entry) => {
         try {
-          const [detail, imageSet] = await Promise.all([
-            details(type, entry.item.id),
-            images(type, entry.item.id).catch(() => null),
-          ]);
+          const detail = await details(type, entry.item.id);
+          const imageSet = await images(type, entry.item.id).catch(() => null);
           // Dedicated textless payload drives backdrops; logos keep the
           // language-aware assets from the details response.
           const merged = imageSet
@@ -382,7 +385,7 @@ async function buildHeroCatalog(def, skip) {
           );
           return null;
         }
-      })
+      }
     );
     enriched.push(...resolved.filter(Boolean));
 
@@ -455,9 +458,16 @@ function releaseDateKeys(type) {
 /** Fetch enough 20-item TMDB pages to cover the requested skip window. */
 async function fetchPages(def, params, needed) {
   const pages = Math.max(1, Math.ceil(needed / 20));
-  const out = [];
-  for (let page = 0; page < pages; page += 1) {
-    const { results } = await discover(def.type, params, page * 20);
+  const first = await discover(def.type, params, 0);
+  const out = [...first.results];
+  if (first.results.length < 20 || pages === 1) return out;
+
+  const rest = await runWithConcurrency(
+    Array.from({ length: pages - 1 }, (_, index) => index + 1),
+    5,
+    (page) => discover(def.type, params, page * 20)
+  );
+  for (const { results } of rest) {
     out.push(...results);
     if (results.length < 20) break;
   }
@@ -550,23 +560,7 @@ function isBroadcastIndianSeries(detail) {
 }
 
 // TMDB detail lookups are capped so warming many rows stays within limits.
-const DETAIL_CONCURRENCY = 8;
-const detailQueue = [];
-let detailActive = 0;
-
-async function withDetailSlot(job) {
-  if (detailActive >= DETAIL_CONCURRENCY) {
-    await new Promise((resolve) => detailQueue.push(resolve));
-  }
-  detailActive += 1;
-  try {
-    return await job();
-  } finally {
-    detailActive -= 1;
-    const next = detailQueue.shift();
-    if (next) next();
-  }
-}
+const DETAIL_CONCURRENCY = 6;
 
 async function isBroadcastSeriesCached(id) {
   const cache = loadSeriesCache();
@@ -586,10 +580,10 @@ async function isBroadcastSeriesCached(id) {
 
 async function filterBroadcastSeries(items) {
   if (!items.length) return items;
-  const flags = await Promise.all(
-    items.map((item) =>
-      withDetailSlot(() => isBroadcastSeriesCached(item.id))
-    )
+  const flags = await runWithConcurrency(
+    items,
+    DETAIL_CONCURRENCY,
+    (item) => isBroadcastSeriesCached(item.id)
   );
   return items.filter((_, index) => !flags[index]);
 }
@@ -637,8 +631,10 @@ async function buildPlatformPool(def, { relaxed = false } = {}) {
     params: segmentQuery(keys, segment),
   }));
 
-  const fetched = await Promise.all(
-    segments.map(async (segment) => {
+  const fetched = await runWithConcurrency(
+    segments,
+    6,
+    async (segment) => {
       const isGlobal = segment.key.startsWith("global");
       const isIndiaSeries = def.type === "series" && !isGlobal;
       const quota = segment.weight * POOL_PAGES;
@@ -653,7 +649,7 @@ async function buildPlatformPool(def, { relaxed = false } = {}) {
         if (isGlobal) items = items.filter((item) => !isIndianLanguage(item));
       }
       return { ...segment, quota, items };
-    })
+    }
   );
 
   const used = new Set();
@@ -866,18 +862,21 @@ async function curatedMetas(def) {
   if (!config) return [];
   if (curatedCache.has(def.id)) return curatedCache.get(def.id);
 
-  const metas = [];
-  for (const title of config.titles) {
-    try {
-      const meta = await resolveAnchor(def, title, config.provider);
-      if (meta) metas.push(meta);
-    } catch (error) {
-      console.error(`[curated] ${def.id} ${title} failed: ${error.message}`);
+  const resolvedAnchors = await runWithConcurrency(
+    config.titles,
+    5,
+    async (title) => {
+      try {
+        return await resolveAnchor(def, title, config.provider);
+      } catch (error) {
+        console.error(`[curated] ${def.id} ${title} failed: ${error.message}`);
+        return null;
+      }
     }
-  }
+  );
 
   // Keep originals first, but lead with the newest ones (2025/2026 era).
-  const resolved = dedupeById(metas)
+  const resolved = dedupeById(resolvedAnchors.filter(Boolean))
     .sort(
       (a, b) => (Number(b.releaseInfo) || 0) - (Number(a.releaseInfo) || 0)
     )
@@ -913,10 +912,10 @@ async function buildMdblistCatalog(def, skip) {
   if (!listId || !apiKey) return null;
 
   try {
-    const response = await axios.get(
+    const response = await externalClient.get(
       `${MDBLIST_BASE}/lists/${encodeURIComponent(listId)}/items`,
       {
-        timeout: 20000,
+        timeout: 3000,
         headers: { Accept: "application/json" },
         params: {
           limit: PAGE_SIZE,
@@ -1019,46 +1018,111 @@ async function searchCatalog(type, query, skip = 0) {
         ),
       };
     },
-    { ttlMs: SEARCH_TTL_MS, dir: SEARCH_DIR }
+    {
+      ttlMs: SEARCH_TTL_MS,
+      dir: SEARCH_DIR,
+      cacheGroup: "search",
+      negativeIfEmpty: true,
+    }
   );
   return metas;
 }
 
+function heroJobFromMeta(meta, fallbackType) {
+  try {
+    const url = new URL(meta.poster);
+    const id = url.searchParams.get("id");
+    if (!id) return null;
+    return {
+      id,
+      type: url.searchParams.get("type") || fallbackType,
+      provider: url.searchParams.get("provider") || undefined,
+    };
+  } catch {
+    return null;
+  }
+}
+
 /** Warm both hero rows so their badged posters are ready on first scroll. */
 async function warmHeroPosters() {
-  for (const [type, id] of [
+  const rows = [
     ["movie", "hero_top10_movies"],
     ["series", "hero_top10_series"],
-  ]) {
+  ];
+  const warmedRows = await runWithConcurrency(rows, 2, async ([type, id]) => {
     try {
-      const metas = await getCatalog(type, id, 0);
-      for (const meta of metas) {
-        try {
-          const url = new URL(meta.poster);
-          const posterId = url.searchParams.get("id");
-          const posterType = url.searchParams.get("type") || type;
-          const provider = url.searchParams.get("provider");
-          if (posterId) {
-            await generateHeroPoster({
-              id: posterId,
-              type: posterType,
-              provider,
-            });
-          }
-        } catch (error) {
-          console.error(`[hero] poster warm failed: ${error.message}`);
-        }
-      }
+      return { type, metas: await getCatalog(type, id, 0) };
     } catch (error) {
       console.error(`[hero] ${id} warm failed: ${error.message}`);
+      return { type, metas: [] };
+    }
+  });
+
+  const jobs = warmedRows.flatMap(({ type, metas }) =>
+    metas.map((meta) => heroJobFromMeta(meta, type)).filter(Boolean)
+  );
+
+  await runWithConcurrency(jobs, 6, async (job) => {
+    try {
+      await generateHeroPoster(job);
+    } catch (error) {
+      console.error(`[hero] poster warm failed: ${error.message}`);
+    }
+  });
+}
+
+/** Warm standard row posters from the already-fetched catalog pages. */
+async function warmPosterCache() {
+  const { CATALOGS } = require("../config/catalogs");
+  const catalogs = await runWithConcurrency(CATALOGS, 4, async (catalog) => {
+    try {
+      return await getCatalog(catalog.type, catalog.id, 0);
+    } catch {
+      return [];
+    }
+  });
+
+  const seen = new Set();
+  const jobs = [];
+  for (const metas of catalogs) {
+    for (const meta of metas || []) {
+      try {
+        const url = new URL(meta.poster);
+        if (url.pathname !== "/poster") continue;
+        const id = url.searchParams.get("id");
+        const type = url.searchParams.get("type") || meta.type;
+        if (!id) continue;
+        const key = `${type}-${id}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        jobs.push({ id, type });
+      } catch {
+        /* skip non-proxied posters */
+      }
     }
   }
+
+  let warmed = 0;
+  let failed = 0;
+  await runWithConcurrency(jobs, 6, async (job) => {
+    try {
+      await generateRowPoster(job);
+      warmed += 1;
+    } catch (error) {
+      failed += 1;
+      console.error(
+        `[warm] poster ${job.type}/${job.id} failed: ${error.message}`
+      );
+    }
+  });
+  console.log(`[warm] posters: ${warmed} ok, ${failed} failed`);
 }
 
 module.exports = {
   getCatalog,
   searchCatalog,
   warmHeroPosters,
+  warmPosterCache,
   detectProvider,
   PAGE_SIZE,
 };

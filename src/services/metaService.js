@@ -2,7 +2,8 @@
 
 const { META_DIR } = require("../config/paths");
 const { findByImdb, metaDetails, seasonDetails } = require("./tmdbService");
-const { getOrFetch } = require("./cacheWorker");
+const { getOrFetch, NEGATIVE_TTL_MS } = require("./cacheWorker");
+const { runWithConcurrency } = require("../utils/concurrency");
 const {
   posterUrl,
   tmdbImage,
@@ -116,8 +117,10 @@ async function buildVideos(tmdbId, detail, poster, imdbId) {
     )
     .sort((a, b) => a.seasonNumber - b.seasonNumber);
 
-  const results = await Promise.all(
-    seasons.map(async ({ seasonNumber, seasonPoster }) => {
+  const results = await runWithConcurrency(
+    seasons,
+    5,
+    async ({ seasonNumber, seasonPoster }) => {
       try {
         const season = await seasonDetails(tmdbId, seasonNumber);
         return { season, seasonPoster };
@@ -129,7 +132,7 @@ async function buildVideos(tmdbId, detail, poster, imdbId) {
         );
         return null;
       }
-    })
+    }
   );
 
   const episodes = [];
@@ -215,10 +218,21 @@ async function getMeta(type, id) {
   return getOrFetch(
     key,
     async () => {
-      const tmdbId = await resolveTmdbId(parsed);
-      return tmdbId ? buildMeta(parsed.type, tmdbId) : null;
+      try {
+        const tmdbId = await resolveTmdbId(parsed);
+        return tmdbId ? await buildMeta(parsed.type, tmdbId) : null;
+      } catch (error) {
+        // Cache definitive misses for 10 minutes instead of retrying them.
+        if (/HTTP 404\b/.test(String(error.message))) return null;
+        throw error;
+      }
     },
-    { ttlMs: META_TTL_MS, dir: META_DIR }
+    {
+      ttlMs: META_TTL_MS,
+      dir: META_DIR,
+      negativeTtlMs: NEGATIVE_TTL_MS,
+      cacheGroup: "meta",
+    }
   );
 }
 

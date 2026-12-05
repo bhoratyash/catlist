@@ -15,8 +15,9 @@ ENV NODE_ENV=production \
 COPY --from=deps /app/node_modules ./node_modules
 COPY package*.json ./
 COPY src ./src
+COPY public ./public
 
-RUN mkdir -p /app/cache/catalogs /app/cache/posters /app/cache/badges
+RUN mkdir -p /app/cache/catalogs /app/cache/posters /app/cache/badges /app/cache/meta /app/cache/search /app/cache/fallbacks
 
 EXPOSE 7000
 
