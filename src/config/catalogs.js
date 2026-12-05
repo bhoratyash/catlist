@@ -317,12 +317,35 @@ const CATALOGS = [...HOME_CATALOGS, ...PLATFORM_CATALOGS, ...GENRE_CATALOGS].map
   (catalog) => ({ ...catalog, extra: SKIP_EXTRA })
 );
 
+// Search-only catalogs stay out of CATALOGS so home warming never queries
+// them and Nuvio only sends these two requests when the user searches.
+const SEARCH_CATALOGS = [
+  {
+    id: "catlist_search_movies",
+    type: "movie",
+    name: "Catlist Movies",
+    extra: [
+      { name: "search", isRequired: true },
+      { name: "skip", isRequired: false },
+    ],
+  },
+  {
+    id: "catlist_search_series",
+    type: "series",
+    name: "Catlist Series",
+    extra: [
+      { name: "search", isRequired: true },
+      { name: "skip", isRequired: false },
+    ],
+  },
+];
+
 function findCatalog(type, id) {
   return CATALOGS.find((c) => c.type === type && c.id === id);
 }
 
 function manifestCatalogs() {
-  return CATALOGS.map(({ id, type, name, extra }) => ({
+  return [...CATALOGS, ...SEARCH_CATALOGS].map(({ id, type, name, extra }) => ({
     id,
     type,
     name,
@@ -332,6 +355,7 @@ function manifestCatalogs() {
 
 module.exports = {
   CATALOGS,
+  SEARCH_CATALOGS,
   GENRES,
   PLATFORMS,
   HERO_PROVIDERS,

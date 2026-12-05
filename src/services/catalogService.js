@@ -1,5 +1,6 @@
 "use strict";
 
+const crypto = require("crypto");
 const fs = require("fs");
 const fsp = require("fs/promises");
 const path = require("path");
@@ -19,7 +20,7 @@ const {
   search,
   todayISO,
 } = require("./tmdbService");
-const { CACHE_ROOT } = require("../config/paths");
+const { CACHE_ROOT, SEARCH_DIR } = require("../config/paths");
 const providerService = require("./providerService");
 const {
   tmdbImage,
@@ -36,6 +37,7 @@ const PAGE_SIZE = 20;
 const HERO_SIZE = 10;
 const SPARSE_THRESHOLD = 12;
 const HERO_ENRICH_LIMIT = 40;
+const SEARCH_TTL_MS = 6 * 60 * 60 * 1000;
 
 // Rolling fresh window for OTT rows: the last 12 months lead each region.
 const RECENT_FROM = monthsAgoISO(365);
@@ -137,33 +139,41 @@ function ratingOf(value) {
 
 function movieMeta(item, imageType = "movie") {
   const poster = tmdbImage(item.poster_path, "w500");
+  const year = releaseYear(item.release_date);
+  const genres = genresFromIds(item.genre_ids);
   return {
-    id: String(item.id),
+    id: `tmdb:${item.id}`,
     type: "movie",
     name: item.title || item.original_title,
     poster: posterUrl(imageType, item.id, poster),
-    posterShape: "poster",
+    posterShape: "regular",
     background: tmdbImage(item.backdrop_path, "w1280") || undefined,
     description: item.overview || undefined,
-    releaseInfo: releaseYear(item.release_date),
+    releaseInfo: year,
+    year,
     imdbRating: ratingOf(item.vote_average),
-    genres: genresFromIds(item.genre_ids),
+    genres,
+    genre: genres,
   };
 }
 
 function seriesMeta(item, imageType = "series") {
   const poster = tmdbImage(item.poster_path, "w500");
+  const year = releaseYear(item.first_air_date);
+  const genres = genresFromIds(item.genre_ids);
   return {
-    id: String(item.id),
+    id: `tmdb:${item.id}`,
     type: "series",
     name: item.name || item.original_name,
     poster: posterUrl(imageType, item.id, poster),
-    posterShape: "poster",
+    posterShape: "regular",
     background: tmdbImage(item.backdrop_path, "w1280") || undefined,
     description: item.overview || undefined,
-    releaseInfo: releaseYear(item.first_air_date),
+    releaseInfo: year,
+    year,
     imdbRating: ratingOf(item.vote_average),
-    genres: genresFromIds(item.genre_ids),
+    genres,
+    genre: genres,
   };
 }
 
@@ -175,21 +185,27 @@ function toMeta(type, item) {
 function detailMeta(detail, type) {
   const isMovie = type === "movie";
   const poster = tmdbImage(detail.poster_path, "w500");
+  const year = releaseYear(
+    isMovie ? detail.release_date : detail.first_air_date
+  );
+  const genres = (detail.genres || [])
+    .map((genre) => genre.name)
+    .filter(Boolean);
   return {
-    id: String(detail.id),
+    id: `tmdb:${detail.id}`,
     type,
     name: isMovie
       ? detail.title || detail.original_title
       : detail.name || detail.original_name,
     poster: posterUrl(type, detail.id, poster),
-    posterShape: "poster",
+    posterShape: "regular",
     background: tmdbImage(detail.backdrop_path, "w1280") || undefined,
     description: detail.overview || undefined,
-    releaseInfo: releaseYear(
-      isMovie ? detail.release_date : detail.first_air_date
-    ),
+    releaseInfo: year,
+    year,
     imdbRating: ratingOf(detail.vote_average),
-    genres: (detail.genres || []).map((genre) => genre.name),
+    genres,
+    genre: genres,
   };
 }
 
@@ -201,6 +217,12 @@ function heroMeta(detail, type, provider) {
   const isMovie = type === "movie";
   const backdropPath = pickBackdrop(detail.images, detail.backdrop_path);
   const logoPath = pickLogo(detail.images);
+  const year = releaseYear(
+    isMovie ? detail.release_date : detail.first_air_date
+  );
+  const genres = (detail.genres || [])
+    .map((genre) => genre.name)
+    .filter(Boolean);
 
   rememberFallback(type, detail.id, {
     poster: tmdbImage(detail.poster_path, "w500"),
@@ -208,21 +230,21 @@ function heroMeta(detail, type, provider) {
   });
 
   return {
-    id: String(detail.id),
+    id: `tmdb:${detail.id}`,
     type,
     name: isMovie
       ? detail.title || detail.original_title
       : detail.name || detail.original_name,
     poster: heroPosterUrl(detail.id, type, provider),
-    posterShape: "poster",
+    posterShape: "regular",
     background: tmdbImage(backdropPath, "original") || undefined,
     logo: tmdbImage(logoPath, "w500") || undefined,
     description: detail.overview || undefined,
-    releaseInfo: releaseYear(
-      isMovie ? detail.release_date : detail.first_air_date
-    ),
+    releaseInfo: year,
+    year,
     imdbRating: ratingOf(detail.vote_average),
-    genres: (detail.genres || []).map((genre) => genre.name),
+    genres,
+    genre: genres,
   };
 }
 
@@ -918,18 +940,22 @@ async function buildMdblistCatalog(def, skip) {
         const imdb = (item.ratings || []).find(
           (rating) => rating.source === "imdb"
         );
+        const year = releaseYear(item.release_date || item.release_year);
+        const genres = Array.isArray(item.genres)
+          ? item.genres.map((g) => g.name || g).filter(Boolean)
+          : [];
         return {
-          id: String(tmdbId),
+          id: `tmdb:${tmdbId}`,
           type: "movie",
           name: item.title || item.name,
           poster: posterUrl("movie", tmdbId, poster),
-          posterShape: "poster",
+          posterShape: "regular",
           description: item.description || undefined,
-          releaseInfo: releaseYear(item.release_date || item.release_year),
+          releaseInfo: year,
+          year,
           imdbRating: ratingOf(imdb ? imdb.value || imdb.score : undefined),
-          genres: Array.isArray(item.genres)
-            ? item.genres.map((g) => g.name || g).filter(Boolean)
-            : undefined,
+          genres,
+          genre: genres,
         };
       })
       .filter(Boolean);
@@ -968,6 +994,36 @@ async function getCatalog(type, id, skip = 0, options = {}) {
   return metas;
 }
 
+/** TMDB-backed search with a 6-hour memory + disk cache. */
+async function searchCatalog(type, query, skip = 0) {
+  const normalizedType = type === "series" ? "series" : "movie";
+  const normalizedQuery = String(query || "").trim().replace(/\s+/g, " ");
+  if (!normalizedQuery) return [];
+
+  const normalizedSkip =
+    Number.isFinite(skip) && skip > 0 ? Math.floor(skip) : 0;
+  const page = Math.floor(normalizedSkip / PAGE_SIZE) + 1;
+  const digest = crypto
+    .createHash("sha1")
+    .update(`${normalizedType}:${normalizedQuery.toLowerCase()}`)
+    .digest("hex");
+
+  const { getOrFetch } = require("./cacheWorker");
+  const { metas } = await getOrFetch(
+    `search_${digest}_p${page}`,
+    async () => {
+      const results = await search(normalizedType, normalizedQuery, page);
+      return {
+        metas: dedupeById(
+          results.map((item) => toMeta(normalizedType, item))
+        ),
+      };
+    },
+    { ttlMs: SEARCH_TTL_MS, dir: SEARCH_DIR }
+  );
+  return metas;
+}
+
 /** Warm both hero rows so their badged posters are ready on first scroll. */
 async function warmHeroPosters() {
   for (const [type, id] of [
@@ -1001,6 +1057,7 @@ async function warmHeroPosters() {
 
 module.exports = {
   getCatalog,
+  searchCatalog,
   warmHeroPosters,
   detectProvider,
   PAGE_SIZE,

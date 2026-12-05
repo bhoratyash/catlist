@@ -9,6 +9,8 @@ const {
   CATALOGS_DIR,
   POSTERS_DIR,
   BADGES_DIR,
+  META_DIR,
+  SEARCH_DIR,
   FALLBACKS_DIR,
 } = require("../config/paths");
 
@@ -19,19 +21,20 @@ let schedulerStarted = false;
 
 async function ensureDirs() {
   await Promise.all(
-    [CATALOGS_DIR, POSTERS_DIR, BADGES_DIR, FALLBACKS_DIR].map((dir) =>
+    [CATALOGS_DIR, POSTERS_DIR, BADGES_DIR, META_DIR, SEARCH_DIR, FALLBACKS_DIR].map(
+      (dir) =>
       fsp.mkdir(dir, { recursive: true })
     )
   );
 }
 
-function cacheFile(key) {
-  return path.join(CATALOGS_DIR, `${key}.json`);
+function cacheFile(key, dir = CATALOGS_DIR) {
+  return path.join(dir, `${key}.json`);
 }
 
-function readDisk(key) {
+function readDisk(key, dir = CATALOGS_DIR) {
   try {
-    const raw = fs.readFileSync(cacheFile(key), "utf8");
+    const raw = fs.readFileSync(cacheFile(key, dir), "utf8");
     const parsed = JSON.parse(raw);
     if (parsed && parsed.savedAt && parsed.data) return parsed;
     return null;
@@ -40,8 +43,8 @@ function readDisk(key) {
   }
 }
 
-async function writeDisk(key, data) {
-  const file = cacheFile(key);
+async function writeDisk(key, data, dir = CATALOGS_DIR) {
+  const file = cacheFile(key, dir);
   const temp = `${file}.${process.pid}.tmp`;
   try {
     await fsp.writeFile(temp, JSON.stringify({ savedAt: Date.now(), data }));
@@ -59,12 +62,16 @@ async function writeDisk(key, data) {
 /**
  * Memory + disk cached fetch with in-flight de-duplication.
  */
-async function getOrFetch(key, fetcher, { force = false, ttlMs = TTL_MS } = {}) {
+async function getOrFetch(
+  key,
+  fetcher,
+  { force = false, ttlMs = TTL_MS, dir = CATALOGS_DIR } = {}
+) {
   if (!force) {
     const cached = memory.get(key);
     if (cached && cached.expiresAt > Date.now()) return cached.data;
 
-    const disk = readDisk(key);
+    const disk = readDisk(key, dir);
     if (disk && Date.now() - disk.savedAt < ttlMs) {
       memory.set(key, { data: disk.data, expiresAt: disk.savedAt + ttlMs });
       return disk.data;
@@ -76,7 +83,7 @@ async function getOrFetch(key, fetcher, { force = false, ttlMs = TTL_MS } = {}) 
   const job = (async () => {
     const data = await fetcher();
     memory.set(key, { data, expiresAt: Date.now() + ttlMs });
-    await writeDisk(key, data);
+    await writeDisk(key, data, dir);
     return data;
   })().finally(() => inFlight.delete(key));
 

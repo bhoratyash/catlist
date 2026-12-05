@@ -6,8 +6,9 @@ require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
 const express = require("express");
 const { addonBuilder, getRouter } = require("stremio-addon-sdk");
 
-const { manifestCatalogs } = require("./config/catalogs");
-const { getCatalog } = require("./services/catalogService");
+const { manifestCatalogs, SEARCH_CATALOGS } = require("./config/catalogs");
+const { getCatalog, searchCatalog } = require("./services/catalogService");
+const { getMeta } = require("./services/metaService");
 const {
   generateHeroPoster,
   generateRowPoster,
@@ -28,7 +29,8 @@ const manifest = {
   description:
     "Curated Indian and global OTT catalogs for Stremio & Nuvio — Top 10 India, Bollywood, Marathi, platform and genre rows with badged hero posters.",
   types: ["movie", "series"],
-  resources: ["catalog"],
+  resources: ["catalog", "meta"],
+  idPrefixes: ["tt", "tmdb:"],
   catalogs: manifestCatalogs(),
   behaviorHints: { configurable: false },
 };
@@ -38,8 +40,25 @@ const builder = new addonBuilder(manifest);
 builder.defineCatalogHandler(async ({ type, id, extra }) => {
   const skip = Number.parseInt(extra && extra.skip, 10);
   const normalizedSkip = Number.isFinite(skip) && skip > 0 ? skip : 0;
+  const searchDef = SEARCH_CATALOGS.find(
+    (catalog) => catalog.id === id && catalog.type === type
+  );
 
   try {
+    if (searchDef) {
+      const query =
+        extra && typeof extra.search === "string" ? extra.search.trim() : "";
+      if (!query) {
+        console.log(`[search] ${type}/${id} empty query -> 0 items`);
+        return { metas: [] };
+      }
+      const metas = await searchCatalog(type, query, normalizedSkip);
+      console.log(
+        `[search] ${type}/${id} "${query}" skip=${normalizedSkip} -> ${metas.length} items`
+      );
+      return { metas };
+    }
+
     const metas = await getCatalog(type, id, normalizedSkip);
     if (!metas) {
       console.warn(`[catalog] unknown catalog ${type}/${id}`);
@@ -52,6 +71,23 @@ builder.defineCatalogHandler(async ({ type, id, extra }) => {
   } catch (error) {
     console.error(`[catalog] ${type}/${id} failed: ${error.message}`);
     return { metas: [] };
+  }
+});
+
+builder.defineMetaHandler(async ({ type, id }) => {
+  try {
+    const meta = await getMeta(type, id);
+    if (!meta) {
+      console.warn(`[meta] unsupported id ${type}/${id}`);
+      return { meta: null };
+    }
+    console.log(
+      `[meta] ${type}/${id} -> ${meta.videos ? meta.videos.length : 0} videos`
+    );
+    return { meta };
+  } catch (error) {
+    console.error(`[meta] ${type}/${id} failed: ${error.message}`);
+    return { meta: null };
   }
 });
 

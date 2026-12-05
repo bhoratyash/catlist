@@ -126,6 +126,32 @@ async function details(type, id) {
   });
 }
 
+/** Resolve an IMDb ID to its TMDB movie or TV entry. */
+async function findByImdb(imdbId, type) {
+  const data = await tmdb(`/find/${encodeURIComponent(imdbId)}`, {
+    external_source: "imdb_id",
+    language: "en-US",
+  });
+  const results =
+    normalizeMediaType(type) === "tv" ? data.tv_results : data.movie_results;
+  return (results || [])[0] || null;
+}
+
+/** Full detail payload for native meta responses (IDs, credits, artwork). */
+async function metaDetails(type, id) {
+  const media = normalizeMediaType(type);
+  return tmdb(`/${media}/${id}`, {
+    append_to_response: "external_ids,credits,images",
+    include_image_language: "en,hi,null",
+    language: "en-US",
+  });
+}
+
+/** One TV season with its episode list, used to build standard video IDs. */
+async function seasonDetails(id, seasonNumber) {
+  return tmdb(`/tv/${id}/season/${seasonNumber}`, { language: "en-US" });
+}
+
 /**
  * Dedicated images payload: strictly textless assets (include_image_language=null)
  * used for the widescreen hero backgrounds.
@@ -146,14 +172,14 @@ async function trending(type, window = "day") {
   return data.results || [];
 }
 
-/** Search used to resolve curated OTT-original anchor titles. */
-async function search(type, query) {
+/** Search used for catalog search and curated OTT-original anchors. */
+async function search(type, query, page = 1) {
   const media = normalizeMediaType(type);
   const data = await tmdb(`/search/${media}`, {
     query,
     language: "en-US",
     include_adult: "false",
-    page: 1,
+    page,
   });
   return data.results || [];
 }
@@ -162,6 +188,9 @@ module.exports = {
   tmdb,
   discover,
   details,
+  findByImdb,
+  metaDetails,
+  seasonDetails,
   images,
   trending,
   search,

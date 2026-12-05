@@ -9,5 +9,7 @@ module.exports = {
   POSTERS_DIR: path.join(CACHE_ROOT, "posters"),
   BADGES_DIR: path.join(CACHE_ROOT, "badges"),
   CATALOGS_DIR: path.join(CACHE_ROOT, "catalogs"),
+  META_DIR: path.join(CACHE_ROOT, "meta"),
+  SEARCH_DIR: path.join(CACHE_ROOT, "search"),
   FALLBACKS_DIR: path.join(CACHE_ROOT, "fallbacks"),
 };
