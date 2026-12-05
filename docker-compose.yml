@@ -1,0 +1,30 @@
+services:
+  catlist:
+    build: .
+    container_name: catlist
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      CACHE_DIR: /app/cache
+    expose:
+      - "7000"
+    volumes:
+      - ./data/cache:/app/cache
+    networks:
+      - router
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:7000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+networks:
+  router:
+    external: true
