@@ -4,3 +4,6 @@ data/cache/
 *.log
 npm-debug.log*
 .DS_Store
+public/live/epg.xml
+public/live/epg.xml.gz
+public/live/status.json

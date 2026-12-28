@@ -1,0 +1,449 @@
+#EXTM3U x-tvg-url="{{ORIGIN}}/live/epg.xml.gz"
+#EXTINF:-1 tvg-id="2773" tvg-logo="https://img.media.jio.com/imagespublic/60/38/301499_1690089076304_l_medium.jpg" tvg-name="Aaj Ki Khabar" group-title="Hindi News",Aaj Ki Khabar
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2Faajkikhabar%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="173" tvg-logo="https://img.media.jio.com/tvpimages/29/72/301036_1794805913447_l_medium.jpg" tvg-name="Aaj Tak" group-title="Hindi News",Aaj Tak
+https://catlist.x86.pp.ua/live/dash/Aaj_Tak_MOB.m3u8
+#EXTINF:-1 tvg-id="1205" tvg-logo="https://img.media.jio.com/tvpimages/10/69/301233_1753177363549_l_medium.jpg" tvg-name="ABP Ganga" group-title="Hindi News",ABP Ganga
+https://catlist.x86.pp.ua/live/dash/ABP_Ganga_MOB.m3u8
+#EXTINF:-1 tvg-id="177" tvg-logo="https://img.media.jio.com/tvpimages/23/60/300001_1778050128125_l_medium.jpg" tvg-name="ABP News" group-title="Hindi News",ABP News
+https://catlist.x86.pp.ua/live/dash/ABP_News_India_MOB.m3u8
+#EXTINF:-1 tvg-id="3483" tvg-logo="https://img.media.jio.com/tvpimages/72/20/304109_1769181243298_l_medium.jpg" tvg-name="Amar Ujala" group-title="Hindi News",Amar Ujala
+https://catlist.x86.pp.ua/live/dash/amarujala_MOB.m3u8
+#EXTINF:-1 tvg-id="1179" tvg-logo="https://img.media.jio.com/imagespublic/94/48/BansalNews_1574691030260_tv.jpg" tvg-name="Bansal News" group-title="Hindi News",Bansal News
+https://catlist.x86.pp.ua/live/dash/Bansal_News_MOB.m3u8
+#EXTINF:-1 tvg-id="2079" tvg-logo="https://img.media.jio.com/imagespublic/97/22/301296_1662717439302_l_medium.jpg" tvg-name="Bharat 24" group-title="Hindi News",Bharat 24
+https://catlist.x86.pp.ua/live/dash/Bharat_24_MOB.m3u8
+#EXTINF:-1 tvg-id="2353" tvg-logo="https://img.media.jio.com/imagespublic/34/14/301337_1676543378275_l_medium.jpg" tvg-name="Bharat Express" group-title="Hindi News",Bharat Express
+https://catlist.x86.pp.ua/live/dash/Bharat_Express_MOB.m3u8
+#EXTINF:-1 tvg-id="918" tvg-logo="https://img.media.jio.com/tvpimages/42/52/300625_1754998707811_l_medium.jpg" tvg-name="Bharat Samachar" group-title="Hindi News",Bharat Samachar
+https://catlist.x86.pp.ua/live/dash/Bhaarat_Samachar_MOB.m3u8
+#EXTINF:-1 tvg-id="3068" tvg-logo="https://img.media.jio.com/imagespublic/86/19/301756_1720040186243_l_medium.jpg" tvg-name="Bharat Update" group-title="Hindi News",Bharat Update
+https://catlist.x86.pp.ua/live/dash/Bharat_Update_MOB.m3u8
+#EXTINF:-1 tvg-id="1692" tvg-logo="https://img.media.jio.com/tvpimages/73/74/301006_1754935411231_l_medium.jpg" tvg-name="Badakhabar" group-title="Hindi News",Badakhabar
+https://catlist.x86.pp.ua/live/dash/Badakhabar_MOB.m3u8
+#EXTINF:-1 tvg-id="203" tvg-logo="https://img.media.jio.com/imagespublic/30/71/DDNews_1574777483286_tv.jpg" tvg-name="DD News" group-title="Hindi News",DD News
+https://catlist.x86.pp.ua/live/dash/DD_News_MOB.m3u8
+#EXTINF:-1 tvg-id="927" tvg-logo="https://img.media.jio.com/imagespublic/31/81/301029_1620988552350_l_medium.jpg" tvg-name="First India News" group-title="Hindi News",First India News
+https://catlist.x86.pp.ua/live/dash/First_India_News_MOB.m3u8
+#EXTINF:-1 tvg-id="502" tvg-logo="https://img.media.jio.com/tvpimages/54/6/301037_1785243730838_l_medium.jpg" tvg-name="Good News Today" group-title="Hindi News",Good News Today
+https://catlist.x86.pp.ua/live/dash/Tez_MOB.m3u8
+#EXTINF:-1 tvg-id="2770" tvg-logo="https://img.media.jio.com/tvpimages/77/10/301502_1754936227945_l_medium.jpg" tvg-name="Har Khabar" group-title="Hindi News",Har Khabar
+https://catlist.x86.pp.ua/live/dash/Har_Khabar_MOB.m3u8
+#EXTINF:-1 tvg-id="808" tvg-logo="https://img.media.jio.com/imagespublic/83/50/HindiKhabar_1574667703717_tv.jpg" tvg-name="Hindi Khabar" group-title="Hindi News",Hindi Khabar
+https://catlist.x86.pp.ua/live/dash/Hindi_Khabar_MOB.m3u8
+#EXTINF:-1 tvg-id="2021" tvg-logo="https://img.media.jio.com/imagespublic/96/6/301410_1684511062184_l_medium.jpg" tvg-name="HNN 24x7" group-title="Hindi News",HNN 24x7
+https://catlist.x86.pp.ua/live/dash/HNN24x7_MOB.m3u8
+#EXTINF:-1 tvg-id="503" tvg-logo="https://img.media.jio.com/imagespublic/68/18/IBC-24_1574668456908_tv.jpg" tvg-name="IBC 24" group-title="Hindi News",IBC 24
+https://catlist.x86.pp.ua/live/dash/IBC24_MOB.m3u8
+#EXTINF:-1 tvg-id="498" tvg-logo="https://img.media.jio.com/imagespublic/28/0/300020_1620976172031_l_medium.jpg" tvg-name="India news" group-title="Hindi News",India news
+https://catlist.x86.pp.ua/live/dash/India_news_MOB.m3u8
+#EXTINF:-1 tvg-id="516" tvg-logo="https://img.media.jio.com/imagespublic/97/64/IndiaNewsHaryana_1574668514796_tv.jpg" tvg-name="India News Haryana" group-title="Hindi News",India News Haryana
+https://catlist.x86.pp.ua/live/dash/India_News_Haryana_MOB.m3u8
+#EXTINF:-1 tvg-id="515" tvg-logo="https://img.media.jio.com/imagespublic/75/64/300027_1621491310556_l_medium.jpg" tvg-name="India News MP" group-title="Hindi News",India News MP
+https://catlist.x86.pp.ua/live/dash/India_News_MP_MOB.m3u8
+#EXTINF:-1 tvg-id="513" tvg-logo="https://img.media.jio.com/imagespublic/4/51/IndiaNewsRajasthan_1574668629628_tv.jpg" tvg-name="India News Rajasthan" group-title="Hindi News",India News Rajasthan
+https://catlist.x86.pp.ua/live/dash/India_News_Rajasthan_MOB.m3u8
+#EXTINF:-1 tvg-id="512" tvg-logo="https://img.media.jio.com/imagespublic/66/61/IndiaNewsUP_1574668677350_tv.jpg" tvg-name="India News UP UK" group-title="Hindi News",India News UP UK
+https://catlist.x86.pp.ua/live/dash/India_News_UP_MOB.m3u8
+#EXTINF:-1 tvg-id="235" tvg-logo="https://img.media.jio.com/tvpimages/37/68/300007_1769969544566_l_medium.jpg" tvg-name="India TV" group-title="Hindi News",India TV
+https://catlist.x86.pp.ua/live/dash/India_TV_MOB.m3u8
+#EXTINF:-1 tvg-id="3025" tvg-logo="https://img.media.jio.com/tvpimages/40/60/301686_1777478941986_l_medium.jpg" tvg-name="India TV Aap Ki Adalat" group-title="Hindi News",India TV Aap Ki Adalat
+https://catlist.x86.pp.ua/live/dash/Aap_Ki_Adalat_MOB.m3u8
+#EXTINF:-1 tvg-id="3026" tvg-logo="https://img.media.jio.com/tvpimages/39/88/301687_1769969584847_l_medium.jpg" tvg-name="India TV Speed News" group-title="Hindi News",India TV Speed News
+https://catlist.x86.pp.ua/live/dash/Speed_News_MOB.m3u8
+#EXTINF:-1 tvg-id="3024" tvg-logo="https://img.media.jio.com/imagespublic/94/42/301685_1713521088098_l_medium.jpg" tvg-name="India TV Yoga Channel" group-title="Hindi News",India TV Yoga Channel
+https://catlist.x86.pp.ua/live/dash/IndiaTV_Yoga_MOB.m3u8
+#EXTINF:-1 tvg-id="788" tvg-logo="https://img.media.jio.com/imagespublic/75/73/IndiaVoice_1574669573728_tv.jpg" tvg-name="India Voice" group-title="Hindi News",India Voice
+https://catlist.x86.pp.ua/live/dash/India_Voice_MOB.m3u8
+#EXTINF:-1 tvg-id="768" tvg-logo="https://img.media.jio.com/imagespublic/90/56/301445_1686244833444_l_medium.jpg" tvg-name="Jan TV" group-title="Hindi News",Jan TV
+https://catlist.x86.pp.ua/live/dash/Jan_TV_MOB.m3u8
+#EXTINF:-1 tvg-id="880" tvg-logo="https://img.media.jio.com/imagespublic/57/98/301017_1616754337352_l_medium.jpg" tvg-name="Janta TV" group-title="Hindi News",Janta TV
+https://catlist.x86.pp.ua/live/dash/Janta_TV_MOB.m3u8
+#EXTINF:-1 tvg-id="789" tvg-logo="https://img.media.jio.com/imagespublic/58/68/301419_1685008439335_l_medium.jpg" tvg-name="JK 24x7 News" group-title="Hindi News",JK 24x7 News
+https://catlist.x86.pp.ua/live/dash/JK_24x7_News_MOB.m3u8
+#EXTINF:-1 tvg-id="783" tvg-logo="https://img.media.jio.com/imagespublic/87/90/301251_1652172417770_l_medium.jpg" tvg-name="K News India" group-title="Hindi News",K News India
+https://catlist.x86.pp.ua/live/dash/K_News_India_MOB.m3u8
+#EXTINF:-1 tvg-id="915" tvg-logo="https://img.media.jio.com/imagespublic/37/16/KhabarFast_1598859164760_tv.jpg" tvg-name="Khabar Fast" group-title="Hindi News",Khabar Fast
+https://catlist.x86.pp.ua/live/dash/Khabar_Fast_MOB.m3u8
+#EXTINF:-1 tvg-id="3595" tvg-logo="https://img.media.jio.com/tvpimages/47/77/304250_1788775492179_l_medium.jpg" tvg-name="Khabhar Bharat 360" group-title="Hindi News",Khabhar Bharat 360
+https://catlist.x86.pp.ua/live/dash/KhabharBharat360_MOB.m3u8
+#EXTINF:-1 tvg-id="831" tvg-logo="https://img.media.jio.com/tvpimages/70/31/301224_1742382028486_l_medium.jpg" tvg-name="Living India News" group-title="Hindi News",Living India News
+https://catlist.x86.pp.ua/live/dash/Living_India_News_MOB.m3u8
+#EXTINF:-1 tvg-id="511" tvg-logo="https://img.media.jio.com/imagespublic/31/29/MhOneNews_1574670299165_tv.jpg" tvg-name="Mh One News" group-title="Hindi News",Mh One News
+https://catlist.x86.pp.ua/live/dash/Mh_One_News_MOB.m3u8
+#EXTINF:-1 tvg-id="3241" tvg-logo="https://img.media.jio.com/tvpimages/4/53/304231_1786078393649_l_medium.jpg" tvg-name="Nation27" group-title="Hindi News",Nation27
+https://catlist.x86.pp.ua/live/dash/Nation27_MOB.m3u8
+#EXTINF:-1 tvg-id="258" tvg-logo="https://img.media.jio.com/tvpimages/42/33/301049_1779274205912_l_medium.jpg" tvg-name="NDTV India" group-title="Hindi News",NDTV India
+https://catlist.x86.pp.ua/live/dash/NDTV_India_MOB.m3u8
+#EXTINF:-1 tvg-id="3618" tvg-logo="https://img.media.jio.com/tvpimages/66/85/304277_1792136508499_l_medium.jpg" tvg-name="NDTV MPCG" group-title="Hindi News",NDTV MPCG
+https://catlist.x86.pp.ua/live/dash/NDTVMPCG_MOB.m3u8
+#EXTINF:-1 tvg-id="3619" tvg-logo="https://img.media.jio.com/tvpimages/27/80/304280_1792141573479_l_medium.jpg" tvg-name="NDTV Rajasthan" group-title="Hindi News",NDTV Rajasthan
+https://catlist.x86.pp.ua/live/dash/NDTVRajasthan_MOB.m3u8
+#EXTINF:-1 tvg-id="501" tvg-logo="https://img.media.jio.com/imagespublic/32/92/News24_1580292444285_tv.jpg" tvg-name="News 24" group-title="Hindi News",News 24
+https://catlist.x86.pp.ua/live/dash/News_24_MOB.m3u8
+#EXTINF:-1 tvg-id="1817" tvg-logo="https://img.media.jio.com/imagespublic/71/90/301452_1686856655725_l_medium.jpg" tvg-name="News 24 MP CH" group-title="Hindi News",News 24 MP CH
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2Fnews24mp%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="1515" tvg-logo="https://img.media.jio.com/imagespublic/40/61/NewsJ_1598533924312_tv.jpg" tvg-name="News J" group-title="Hindi News",News J
+https://catlist.x86.pp.ua/live/dash/News_J_MOB.m3u8
+#EXTINF:-1 tvg-id="499" tvg-logo="https://img.media.jio.com/imagespublic/80/11/NewsNation_1574670650268_tv.jpg" tvg-name="News Nation" group-title="Hindi News",News Nation
+https://catlist.x86.pp.ua/live/dash/News_Nation_MOB.m3u8
+#EXTINF:-1 tvg-id="2764" tvg-logo="https://img.media.jio.com/imagespublic/91/82/301481_1688483559328_l_medium.jpg" tvg-name="News State Bihar Jharkhand" group-title="Hindi News",News State Bihar Jharkhand
+https://catlist.x86.pp.ua/live/dash/NewsState_Bihar_JH_MOB.m3u8
+#EXTINF:-1 tvg-id="1635" tvg-logo="https://img.media.jio.com/imagespublic/93/53/301571_1702385089276_l_medium.jpg" tvg-name="News State MP CG" group-title="Hindi News",News State MP CG
+https://catlist.x86.pp.ua/live/dash/News_State_MPCG_MOB.m3u8
+#EXTINF:-1 tvg-id="792" tvg-logo="https://img.media.jio.com/imagespublic/80/60/NewsStateUKUP_1574668434399_tv.jpg" tvg-name="News State UP Uttarakhand" group-title="Hindi News",News State UP Uttarakhand
+https://catlist.x86.pp.ua/live/dash/News_State_UK_UP_MOB.m3u8
+#EXTINF:-1 tvg-id="882" tvg-logo="https://img.media.jio.com/imagespublic/44/48/301402_1684509784693_l_medium.jpg" tvg-name="News11" group-title="Hindi News",News11
+https://catlist.x86.pp.ua/live/dash/News11_MOB.m3u8
+#EXTINF:-1 tvg-id="1853" tvg-logo="https://img.media.jio.com/imagespublic/76/42/301079_1633589676113_l_medium.jpg" tvg-name="News11 Bharat" group-title="Hindi News",News11 Bharat
+https://catlist.x86.pp.ua/live/dash/News11_Bharat_MOB.m3u8
+#EXTINF:-1 tvg-id="693" tvg-logo="https://img.media.jio.com/tvpimages/51/82/300284_1763638281359_l_medium.jpg" tvg-name="News18 Bihar Jharkhand" group-title="Hindi News",News18 Bihar Jharkhand
+https://catlist.x86.pp.ua/live/dash/News18BiharJK_MOB.m3u8
+#EXTINF:-1 tvg-id="694" tvg-logo="https://img.media.jio.com/tvpimages/57/47/301169_1776156366337_l_medium.jpg" tvg-name="News18 Delhi NCR / Jammu / Kashmir" group-title="Hindi News",News18 Delhi NCR / Jammu / Kashmir
+https://catlist.x86.pp.ua/live/dash/News18JKLH_MOB.m3u8
+#EXTINF:-1 tvg-id="231" tvg-logo="https://img.media.jio.com/tvpimages/60/64/300209_1786428359251_l_medium.jpg" tvg-name="News18 India" group-title="Hindi News",News18 India
+https://catlist.x86.pp.ua/live/dash/IBN_7_MOB.m3u8
+#EXTINF:-1 tvg-id="529" tvg-logo="https://img.media.jio.com/tvpimages/14/36/300286_1753196598858_l_medium.jpg" tvg-name="News18 Madhya Pradesh Chhattisgarh" group-title="Hindi News",News18 Madhya Pradesh Chhattisgarh
+https://catlist.x86.pp.ua/live/dash/News18MPCG_MOB.m3u8
+#EXTINF:-1 tvg-id="531" tvg-logo="https://img.media.jio.com/tvpimages/88/32/300288_1753196564157_l_medium.jpg" tvg-name="News18 Rajasthan" group-title="Hindi News",News18 Rajasthan
+https://catlist.x86.pp.ua/live/dash/News18Rajasthan_MOB.m3u8
+#EXTINF:-1 tvg-id="530" tvg-logo="https://img.media.jio.com/tvpimages/85/61/301160_1753197639970_l_medium.jpg" tvg-name="News 18 UP" group-title="Hindi News",News 18 UP
+https://catlist.x86.pp.ua/live/dash/News18UPUttarakhand_MOB.m3u8
+#EXTINF:-1 tvg-id="1403" tvg-logo="https://img.media.jio.com/tvpimages/50/96/301371_1795425489747_l_medium.jpg" tvg-name="Republic Bharat" group-title="Hindi News",Republic Bharat
+https://catlist.x86.pp.ua/live/dash/Republic_Bharat_MOB.m3u8
+#EXTINF:-1 tvg-id="2771" tvg-logo="https://img.media.jio.com/imagespublic/60/48/301501_1690089819654_l_medium.jpg" tvg-name="Sadhna News MP CG" group-title="Hindi News",Sadhna News MP CG
+https://catlist.x86.pp.ua/live/dash/Sadhna_News_MP_CG_MOB.m3u8
+#EXTINF:-1 tvg-id="519" tvg-logo="https://img.media.jio.com/imagespublic/60/81/SadhnaNewsPlus_1574671204213_tv.jpg" tvg-name="Sadhna News Plus" group-title="Hindi News",Sadhna News Plus
+https://catlist.x86.pp.ua/live/dash/Sadhna_News_Plus_MOB.m3u8
+#EXTINF:-1 tvg-id="804" tvg-logo="https://img.media.jio.com/imagespublic/76/74/SamacharPlus_1574668741388_tv.jpg" tvg-name="Samachar Plus" group-title="Hindi News",Samachar Plus
+https://catlist.x86.pp.ua/live/dash/Samachar_Plus_MOB.m3u8
+#EXTINF:-1 tvg-id="1854" tvg-logo="https://img.media.jio.com/imagespublic/67/15/301078_1633589574400_l_medium.jpg" tvg-name="STV Haryana News" group-title="Hindi News",STV Haryana News
+https://catlist.x86.pp.ua/live/dash/STV_Haryana_News_MOB.m3u8
+#EXTINF:-1 tvg-id="518" tvg-logo="https://img.media.jio.com/imagespublic/35/72/Sudarshan_1579505112284_tv.jpg" tvg-name="Sudarshan News" group-title="Hindi News",Sudarshan News
+https://catlist.x86.pp.ua/live/dash/Sudarshan_MOB.m3u8
+#EXTINF:-1 tvg-id="1185" tvg-logo="https://img.media.jio.com/imagespublic/70/94/301527_1694786526675_l_medium.jpg" tvg-name="Swadesh News" group-title="Hindi News",Swadesh News
+https://catlist.x86.pp.ua/live/dash/Swadesh_News_MOB.m3u8
+#EXTINF:-1 tvg-id="1906" tvg-logo="https://img.media.jio.com/tvpimages/8/64/301149_1794538507481_l_medium.jpg" tvg-name="Times Now Navbharat" group-title="Hindi News",Times Now Navbharat
+https://catlist.x86.pp.ua/live/dash/Times_Now_Navbharat_MOB.m3u8
+#EXTINF:-1 tvg-id="3608" tvg-logo="https://img.media.jio.com/tvpimages/95/5/304269_1790600436629_l_medium.jpg" tvg-name="Tv7 Bharat" group-title="Hindi News",Tv7 Bharat
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2Ftv7bharat%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="1251" tvg-logo="https://img.media.jio.com/tvpimages/11/38/301143_1787997178180_l_medium.jpg" tvg-name="TV9 Bharatvarsh" group-title="Hindi News",TV9 Bharatvarsh
+https://catlist.x86.pp.ua/live/dash/TV9_Bharatvarsh_MOB.m3u8
+#EXTINF:-1 tvg-id="652" tvg-logo="https://img.media.jio.com/tvpimages/1/97/301346_1789984962199_l_medium.jpg" tvg-name="Zee Bharat" group-title="Hindi News",Zee Bharat
+https://catlist.x86.pp.ua/live/dash/Zee_SANGAM_MOB.m3u8
+#EXTINF:-1 tvg-id="661" tvg-logo="https://img.media.jio.com/tvpimages/74/58/301351_1789467537391_l_medium.jpg" tvg-name="Zee Bihar Jharkhand" group-title="Hindi News",Zee Bihar Jharkhand
+https://catlist.x86.pp.ua/live/dash/Zee_Purvaiya_MOB.m3u8
+#EXTINF:-1 tvg-id="724" tvg-logo="https://img.media.jio.com/tvpimages/34/42/301355_1795584208483_l_medium.jpg" tvg-name="Zee Delhi NCR Haryana" group-title="Hindi News",Zee Delhi NCR Haryana
+https://catlist.x86.pp.ua/live/dash/Zee_Kalinga_MOB.m3u8
+#EXTINF:-1 tvg-id="658" tvg-logo="https://img.media.jio.com/tvpimages/32/19/301349_1789985038035_l_medium.jpg" tvg-name="Zee Madhya Pradesh Chattisgarh" group-title="Hindi News",Zee Madhya Pradesh Chattisgarh
+https://catlist.x86.pp.ua/live/dash/Zee_News_MP_Chattisgarh_MOB.m3u8
+#EXTINF:-1 tvg-id="504" tvg-logo="https://img.media.jio.com/tvpimages/0/55/301343_1795584176674_l_medium.jpg" tvg-name="Zee News" group-title="Hindi News",Zee News
+https://catlist.x86.pp.ua/live/dash/Zee_News_MOB.m3u8
+#EXTINF:-1 tvg-id="572" tvg-logo="https://img.media.jio.com/tvpimages/47/40/301344_1787144351671_l_medium.jpg" tvg-name="Zee Uttar Pradesh Uttarakhand" group-title="Hindi News",Zee Uttar Pradesh Uttarakhand
+https://catlist.x86.pp.ua/live/dash/Living_Foodz_MOB.m3u8
+#EXTINF:-1 tvg-id="612" tvg-logo="https://img.media.jio.com/tvpimages/44/28/300057_1777371622958_l_medium.jpg" tvg-name="ABP Majha" group-title="Marathi News",ABP Majha
+https://catlist.x86.pp.ua/live/dash/ABP_Majha_MOB.m3u8
+#EXTINF:-1 tvg-id="1394" tvg-logo="https://img.media.jio.com/imagespublic/13/16/301513_1690989248440_l_medium.jpg" tvg-name="Jai Maharashtra" group-title="Marathi News",Jai Maharashtra
+https://catlist.x86.pp.ua/live/dash/Jai_Maharashtra_MOB.m3u8
+#EXTINF:-1 tvg-id="1293" tvg-logo="https://img.media.jio.com/imagespublic/70/29/301629_1707138813291_l_medium.jpg" tvg-name="Lokshahi Marathi" group-title="Marathi News",Lokshahi Marathi
+https://catlist.x86.pp.ua/live/dash/Lokshahi_News_MOB.m3u8
+#EXTINF:-1 tvg-id="944" tvg-logo="https://img.media.jio.com/imagespublic/15/18/301421_1685008662039_l_medium.jpg" tvg-name="Mantavya News" group-title="Marathi News",Mantavya News
+https://catlist.x86.pp.ua/live/dash/Mantavya_News_MOB.m3u8
+#EXTINF:-1 tvg-id="3095" tvg-logo="https://img.media.jio.com/tvpimages/8/42/301789_1768805038139_l_medium.jpg" tvg-name="NDTV Marathi" group-title="Marathi News",NDTV Marathi
+https://catlist.x86.pp.ua/live/dash/NDTV_Marathi_MOB.m3u8
+#EXTINF:-1 tvg-id="232" tvg-logo="https://img.media.jio.com/tvpimages/87/77/301055_1768105814821_l_medium.jpg" tvg-name="News18 Marathi" group-title="Marathi News",News18 Marathi
+https://catlist.x86.pp.ua/live/dash/News18Lokmat_MOB.m3u8
+#EXTINF:-1 tvg-id="2935" tvg-logo="https://img.media.jio.com/imagespublic/26/42/301608_1705348851127_l_medium.jpg" tvg-name="Pudhari News" group-title="Marathi News",Pudhari News
+https://catlist.x86.pp.ua/live/dash/Pudhari_News_MOB.m3u8
+#EXTINF:-1 tvg-id="691" tvg-logo="https://img.media.jio.com/imagespublic/61/54/SaamTv_1574695258106_tv.jpg" tvg-name="Saam Tv" group-title="Marathi News",Saam Tv
+https://catlist.x86.pp.ua/live/dash/SAAMTV_MOB.m3u8
+#EXTINF:-1 tvg-id="617" tvg-logo="https://img.media.jio.com/tvpimages/32/65/301135_1753182964446_l_medium.jpg" tvg-name="TV9 Marathi" group-title="Marathi News",TV9 Marathi
+https://catlist.x86.pp.ua/live/dash/TV9_Maharashtra_MOB.m3u8
+#EXTINF:-1 tvg-id="442" tvg-logo="https://img.media.jio.com/tvpimages/9/84/301342_1789456601383_l_medium.jpg" tvg-name="Zee 24 Taas" group-title="Marathi News",Zee 24 Taas
+https://catlist.x86.pp.ua/live/dash/Zee_24_Taas_MOB.m3u8
+#EXTINF:-1 tvg-id="472" tvg-logo="https://img.media.jio.com/tvpimages/65/85/300377_1750315162481_l_medium.jpg" tvg-name="&TV HD" group-title="Hindi Serials",&TV HD
+https://catlist.x86.pp.ua/live/dash/AndTVHD_MOB.m3u8
+#EXTINF:-1 tvg-id="1359" tvg-logo="https://img.media.jio.com/tvpimages/61/11/300311_1750315240719_l_medium.jpg" tvg-name="Big Magic" group-title="Hindi Serials",Big Magic
+https://sxcce.dpdns.org/jtv/300311.m3u8
+#EXTINF:-1 tvg-id="144" tvg-logo="https://img.media.jio.com/imagespublic/58/36/301543_1696231657740_l_medium.jpg" tvg-name="Colors HD" group-title="Hindi Serials",Colors HD
+https://catlist.x86.pp.ua/live/dash/ColorsHD_MOB.m3u8
+#EXTINF:-1 tvg-id="279" tvg-logo="https://img.media.jio.com/imagespublic/50/8/301797_1725603120083_l_medium.jpg" tvg-name="Colors Rishtey" group-title="Hindi Serials",Colors Rishtey
+https://catlist.x86.pp.ua/live/dash/ColorsRishtey_MOB.m3u8
+#EXTINF:-1 tvg-id="202" tvg-logo="https://img.media.jio.com/tvpimages/91/80/300004_1769426553209_l_medium.jpg" tvg-name="DD National" group-title="Hindi Serials",DD National
+https://catlist.x86.pp.ua/live/dash/DD_National_MOB.m3u8
+#EXTINF:-1 tvg-id="1961" tvg-logo="https://img.media.jio.com/imagespublic/60/81/301207_1646912579565_l_medium.jpg" tvg-name="Shemaroo TV" group-title="Hindi Serials",Shemaroo TV
+https://catlist.x86.pp.ua/live/dash/Shemaroo_TV_MOB.m3u8
+#EXTINF:-1 tvg-id="577234" tvg-logo="https://img.media.jio.com/imagespublic/40/88/300266_1666878590371_l_medium.jpg" tvg-name="Sony Entertainment Television HD" group-title="Hindi Serials",Sony Entertainment Television HD
+https://catlist.x86.pp.ua/live/dash/Sony_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="474" tvg-logo="https://img.media.jio.com/tvpimages/27/1/300268_1753198503854_l_medium.jpg" tvg-name="Sony PAL" group-title="Hindi Serials",Sony PAL
+https://catlist.x86.pp.ua/live/dash/SonyPAL_MOB.m3u8
+#EXTINF:-1 tvg-id="154" tvg-logo="https://img.media.jio.com/tvpimages/3/37/300267_1753198030652_l_medium.jpg" tvg-name="Sony SAB HD" group-title="Hindi Serials",Sony SAB HD
+https://catlist.x86.pp.ua/live/dash/SonySAB_MOB.m3u8
+#EXTINF:-1 tvg-id="931" tvg-logo="https://img.media.jio.com/tvpimages/60/42/302087_1753199815856_l_medium.jpg" tvg-name="Star Bharat HD" group-title="Hindi Serials",Star Bharat HD
+https://catlist.x86.pp.ua/live/dash/Star_Bharat_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="1132" tvg-logo="https://img.media.jio.com/tvpimages/79/39/301998_1785975293133_l_medium.jpg" tvg-name="Star Plus HD" group-title="Hindi Serials",Star Plus HD
+https://catlist.x86.pp.ua/live/dash/Star_Plus_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="1143" tvg-logo="https://img.media.jio.com/tvpimages/34/40/302086_1753186825930_l_medium.jpg" tvg-name="STAR Utsav" group-title="Hindi Serials",STAR Utsav
+https://catlist.x86.pp.ua/live/dash/Star_Utsav_MOB.m3u8
+#EXTINF:-1 tvg-id="167" tvg-logo="https://img.media.jio.com/tvpimages/66/3/300378_1750319244582_l_medium.jpg" tvg-name="Zee TV HD" group-title="Hindi Serials",Zee TV HD
+https://catlist.x86.pp.ua/live/dash/ZeeTVHD_MOB.m3u8
+#EXTINF:-1 tvg-id="755" tvg-logo="https://img.media.jio.com/tvpimages/81/19/301546_1776620601556_l_medium.jpg" tvg-name="Colors Marathi HD" group-title="Marathi Serials",Colors Marathi HD
+https://catlist.x86.pp.ua/live/dash/Colors_Marathi_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="1146" tvg-logo="https://img.media.jio.com/tvpimages/20/34/300275_1753198479467_l_medium.jpg" tvg-name="Sony Marathi" group-title="Marathi Serials",Sony Marathi
+https://catlist.x86.pp.ua/live/dash/SonyMarathi_MOB.m3u8
+#EXTINF:-1 tvg-id="336" tvg-logo="https://img.media.jio.com/tvpimages/32/30/302091_1753204309224_l_medium.jpg" tvg-name="Star Pravah HD" group-title="Marathi Serials",Star Pravah HD
+https://catlist.x86.pp.ua/live/dash/Star_Pravah_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="445" tvg-logo="https://img.media.jio.com/tvpimages/68/51/300320_1769501817139_l_medium.jpg" tvg-name="Zee Marathi HD" group-title="Marathi Serials",Zee Marathi HD
+https://catlist.x86.pp.ua/live/dash/ZeeMarathiHD_MOB.m3u8
+#EXTINF:-1 tvg-id="414" tvg-logo="https://img.media.jio.com/tvpimages/98/27/300397_1768297473516_l_medium.jpg" tvg-name="Zee Yuva" group-title="Marathi Serials",Zee Yuva
+https://catlist.x86.pp.ua/live/dash/ZeeYuva_MOB.m3u8
+#EXTINF:-1 tvg-id="185" tvg-logo="https://img.media.jio.com/tvpimages/57/85/300328_1768298229253_l_medium.jpg" tvg-name="&Pictures HD" group-title="Hindi Movies",&Pictures HD
+https://catlist.x86.pp.ua/live/dash/AndPicturesHD_MOB.m3u8
+#EXTINF:-1 tvg-id="1668" tvg-logo="https://img.media.jio.com/tvpimages/57/69/300322_1750315193182_l_medium.jpg" tvg-name="&xplor HD" group-title="Hindi Movies",&xplor HD
+https://sxcce.dpdns.org/jtv/300322.m3u8
+#EXTINF:-1 tvg-id="415" tvg-logo="https://img.media.jio.com/tvpimages/57/61/300309_1750315631111_l_medium.jpg" tvg-name="Anmol Cinema" group-title="Hindi Movies",Anmol Cinema
+https://sxcce.dpdns.org/jtv/300309.m3u8
+#EXTINF:-1 tvg-id="2761" tvg-logo="https://img.media.jio.com/tvpimages/27/32/300332_1750315589198_l_medium.jpg" tvg-name="Anmol Cinema 2" group-title="Hindi Movies",Anmol Cinema 2
+https://sxcce.dpdns.org/jtv/300332.m3u8
+#EXTINF:-1 tvg-id="1295" tvg-logo="https://img.media.jio.com/tvpimages/50/90/301408_1754934415443_l_medium.jpg" tvg-name="B4U Kadak" group-title="Hindi Movies",B4U Kadak
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2Fb4u_kadak%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="182" tvg-logo="https://img.media.jio.com/tvpimages/80/18/300002_1754934454533_l_medium.jpg" tvg-name="B4U Movies" group-title="Hindi Movies",B4U Movies
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2Fb4u_movies%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="482" tvg-logo="https://img.media.jio.com/imagespublic/2/73/301385_1683104330011_l_medium.jpg" tvg-name="Colors Cineplex HD" group-title="Hindi Movies",Colors Cineplex HD
+https://catlist.x86.pp.ua/live/dash/ColorsCineplexHD_MOB.m3u8
+#EXTINF:-1 tvg-id="1763" tvg-logo="https://img.media.jio.com/imagespublic/26/56/301024_1619522312668_l_medium.jpg" tvg-name="Colors Cineplex Bollywood" group-title="Hindi Movies",Colors Cineplex Bollywood
+https://catlist.x86.pp.ua/live/dash/ColorsCineplexBollywood_MOB.m3u8
+#EXTINF:-1 tvg-id="1450" tvg-logo="https://img.media.jio.com/imagespublic/60/76/301384_1683104125728_l_medium.jpg" tvg-name="Colors Cineplex Superhits" group-title="Hindi Movies",Colors Cineplex Superhits
+https://catlist.x86.pp.ua/live/dash/ColorsCineplexSuperhit_MOB.m3u8
+#EXTINF:-1 tvg-id="3543" tvg-logo="https://img.media.jio.com/tvpimages/5/91/304184_1778570912533_l_medium.jpg" tvg-name="Eros Universe Bollywood Cinema" group-title="Hindi Movies",Eros Universe Bollywood Cinema
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2Fblywcm%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="3336" tvg-logo="https://img.media.jio.com/tvpimages/27/37/302703_1756192806081_l_medium.jpg" tvg-name="NH BollyFlix" group-title="Hindi Movies",NH BollyFlix
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2Fblyflx%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="3338" tvg-logo="https://img.media.jio.com/tvpimages/72/57/302704_1756192865882_l_medium.jpg" tvg-name="NH BollyGold" group-title="Hindi Movies",NH BollyGold
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2Fblygld%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="3075" tvg-logo="https://img.media.jio.com/imagespublic/45/20/301765_1721227986242_l_medium.jpg" tvg-name="Shemaroo Bollywood" group-title="Hindi Movies",Shemaroo Bollywood
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2Fsmrbol%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="483" tvg-logo="https://img.media.jio.com/imagespublic/81/86/301559_1697790293245_l_medium.jpg" tvg-name="Sony MAX 2" group-title="Hindi Movies",Sony MAX 2
+https://catlist.x86.pp.ua/live/dash/SonyMAX2_MOB.m3u8
+#EXTINF:-1 tvg-id="289" tvg-logo="https://img.media.jio.com/tvpimages/3/1/300277_1753198064548_l_medium.jpg" tvg-name="Sony MAX HD" group-title="Hindi Movies",Sony MAX HD
+https://catlist.x86.pp.ua/live/dash/SonyMAX_MOB.m3u8
+#EXTINF:-1 tvg-id="3418" tvg-logo="https://img.media.jio.com/tvpimages/37/57/304244_1787562500652_l_medium.jpg" tvg-name="Sony MAX1" group-title="Hindi Movies",Sony MAX1
+https://catlist.x86.pp.ua/live/dash/SonyMAX1_MOB.m3u8
+#EXTINF:-1 tvg-id="1393" tvg-logo="https://img.media.jio.com/tvpimages/75/37/300269_1753198013510_l_medium.jpg" tvg-name="Sony WAH" group-title="Hindi Movies",Sony WAH
+https://catlist.x86.pp.ua/live/dash/SonyWAH_MOB.m3u8
+#EXTINF:-1 tvg-id="156" tvg-logo="https://img.media.jio.com/tvpimages/65/42/301971_1753202660711_l_medium.jpg" tvg-name="Star Gold HD" group-title="Hindi Movies",Star Gold HD
+https://catlist.x86.pp.ua/live/dash/Star_Gold_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="3096" tvg-logo="https://img.media.jio.com/tvpimages/73/72/302104_1753204022975_l_medium.jpg" tvg-name="Star Gold 2 HD" group-title="Hindi Movies",Star Gold 2 HD
+https://catlist.x86.pp.ua/live/dash/Star_Gold_2_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="3097" tvg-logo="https://img.media.jio.com/tvpimages/26/56/302103_1753186907075_l_medium.jpg" tvg-name="Star Gold Romance" group-title="Hindi Movies",Star Gold Romance
+https://catlist.x86.pp.ua/live/dash/Star_Gold_Romance_MOB.m3u8
+#EXTINF:-1 tvg-id="1113" tvg-logo="https://img.media.jio.com/tvpimages/90/90/301988_1753204123581_l_medium.jpg" tvg-name="Star Gold Select HD" group-title="Hindi Movies",Star Gold Select HD
+https://catlist.x86.pp.ua/live/dash/Star_Gold_Select_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="3098" tvg-logo="https://img.media.jio.com/tvpimages/0/16/302108_1753186948065_l_medium.jpg" tvg-name="Star Gold Thrills" group-title="Hindi Movies",Star Gold Thrills
+https://catlist.x86.pp.ua/live/dash/Star_Gold_Thrills_MOB.m3u8
+#EXTINF:-1 tvg-id="1136" tvg-logo="https://img.media.jio.com/tvpimages/59/51/302000_1753204345248_l_medium.jpg" tvg-name="Star Utsav Movies" group-title="Hindi Movies",Star Utsav Movies
+https://catlist.x86.pp.ua/live/dash/Star_Utsav_Movies_MOB.m3u8
+#EXTINF:-1 tvg-id="488" tvg-logo="https://img.media.jio.com/tvpimages/14/88/300350_1750315442962_l_medium.jpg" tvg-name="Zee Action" group-title="Hindi Movies",Zee Action
+https://sxcce.dpdns.org/jtv/300350.m3u8
+#EXTINF:-1 tvg-id="487" tvg-logo="https://img.media.jio.com/tvpimages/13/88/300312_1750316166669_l_medium.jpg" tvg-name="Zee Bollywood" group-title="Hindi Movies",Zee Bollywood
+https://sxcce.dpdns.org/jtv/300312.m3u8
+#EXTINF:-1 tvg-id="165" tvg-logo="https://img.media.jio.com/tvpimages/76/6/300330_1768289570432_l_medium.jpg" tvg-name="Zee Cinema HD" group-title="Hindi Movies",Zee Cinema HD
+https://catlist.x86.pp.ua/live/dash/ZeeCinemaHD_MOB.m3u8
+#EXTINF:-1 tvg-id="1691" tvg-logo="https://img.media.jio.com/tvpimages/18/29/300374_1768298260213_l_medium.jpg" tvg-name="Zee Classic" group-title="Hindi Movies",Zee Classic
+https://catlist.x86.pp.ua/live/dash/ZeeClassicSD_MOB.m3u8
+#EXTINF:-1 tvg-id="3322" tvg-logo="https://img.media.jio.com/tvpimages/15/67/302142_1753187107508_l_medium.jpg" tvg-name="ZB Cinema" group-title="Hindi Movies",ZB Cinema
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2FZBCINEMA%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="1452" tvg-logo="https://img.media.jio.com/imagespublic/22/75/301206_1646912413963_l_medium.jpg" tvg-name="Shemaroo Marathi Bana" group-title="Marathi Movies",Shemaroo Marathi Bana
+https://catlist.x86.pp.ua/live/dash/Shemaroo_MarathiBana_MOB.m3u8
+#EXTINF:-1 tvg-id="153" tvg-logo="https://img.media.jio.com/tvpimages/82/8/304091_1768289478480_l_medium.jpg" tvg-name="Zee Talkies HD" group-title="Marathi Movies",Zee Talkies HD
+https://catlist.x86.pp.ua/live/dash/ZeeTalkiesHD_MOB.m3u8
+#EXTINF:-1 tvg-id="3100" tvg-logo="https://img.media.jio.com/tvpimages/1/56/302102_1753201905584_l_medium.jpg" tvg-name="Pravah Pictures" group-title="Marathi Movies",Pravah Pictures
+https://catlist.x86.pp.ua/live/dash/Star_Pravah_Picture_MOB.m3u8
+#EXTINF:-1 tvg-id="3100" tvg-logo="https://img.media.jio.com/tvpimages/48/78/302094_1753185803940_l_medium.jpg" tvg-name="Star Pravah Pictures HD" group-title="Marathi Movies",Star Pravah Pictures HD
+https://catlist.x86.pp.ua/live/dash/Star_Pravah_Picture_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="3436" tvg-logo="https://img.media.jio.com/tvpimages/7/75/304059_1764844897994_l_medium.jpg" tvg-name="Cartoon Network HD+" group-title="Kids",Cartoon Network HD+
+https://catlist.x86.pp.ua/live/dash/CNHDHindi_MOB.m3u8
+#EXTINF:-1 tvg-id="577413" tvg-logo="https://img.media.jio.com/imagespublic/44/74/301581_1707808058795_l_medium.jpg" tvg-name="Discovery Kids" group-title="Kids",Discovery Kids
+https://catlist.x86.pp.ua/live/dash/DiscoveryKidsHin_MOB.m3u8
+#EXTINF:-1 tvg-id="1373" tvg-logo="https://img.media.jio.com/tvpimages/1/35/302071_1753185243638_l_medium.jpg" tvg-name="Disney" group-title="Kids",Disney
+https://catlist.x86.pp.ua/live/dash/Disney_Channel_MOB.m3u8
+#EXTINF:-1 tvg-id="1374" tvg-logo="https://img.media.jio.com/tvpimages/42/95/302074_1749651922595_l_medium.jpg" tvg-name="Disney Junior" group-title="Kids",Disney Junior
+https://catlist.x86.pp.ua/live/dash/Disney_Junior_MOB.m3u8
+#EXTINF:-1 tvg-id="3537" tvg-logo="https://img.media.jio.com/tvpimages/56/47/304181_1782203483208_l_medium.jpg" tvg-name="ducktv" group-title="Kids",ducktv
+https://catlist.x86.pp.ua/live/dash/DuckTV_MOB.m3u8
+#EXTINF:-1 tvg-id="3385" tvg-logo="https://img.media.jio.com/tvpimages/43/6/304034_1777617221613_l_medium.jpg" tvg-name="Epic Kids" group-title="Kids",Epic Kids
+https://catlist.x86.pp.ua/live/dash/Gubbare_MOB.m3u8
+#EXTINF:-1 tvg-id="3467" tvg-logo="https://img.media.jio.com/tvpimages/94/85/304080_1792592346152_l_medium.jpg" tvg-name="Green Gold TV" group-title="Kids",Green Gold TV
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2Fgreengold%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="1391" tvg-logo="https://img.media.jio.com/tvpimages/86/46/302072_1753187422934_l_medium.jpg" tvg-name="Hungama TV" group-title="Kids",Hungama TV
+https://catlist.x86.pp.ua/live/dash/Hungama_MOB.m3u8
+#EXTINF:-1 tvg-id="1226" tvg-logo="https://img.media.jio.com/imagespublic/60/86/301550_1696234716851_l_medium.jpg" tvg-name="Nick HD+" group-title="Kids",Nick HD+
+https://catlist.x86.pp.ua/live/dash/Nick_HD_Plus_MOB.m3u8
+#EXTINF:-1 tvg-id="544" tvg-logo="https://img.media.jio.com/imagespublic/0/10/301164_1643893263901_l_medium.jpg" tvg-name="Nick Jr" group-title="Kids",Nick Jr
+https://catlist.x86.pp.ua/live/dash/Nick_Junior_MOB.m3u8
+#EXTINF:-1 tvg-id="559" tvg-logo="https://img.media.jio.com/imagespublic/22/35/301584_1707144670480_l_medium.jpg" tvg-name="Pogo" group-title="Kids",Pogo
+https://catlist.x86.pp.ua/live/dash/Pogo_Hindi_MOB.m3u8
+#EXTINF:-1 tvg-id="2774" tvg-logo="https://img.media.jio.com/tvpimages/2/1/301508_1790089394388_l_medium.jpg" tvg-name="PowerKids TV" group-title="Kids",PowerKids TV
+https://catlist.x86.pp.ua/live/dash/Power_Kids_TV_MOB.m3u8
+#EXTINF:-1 tvg-id="815" tvg-logo="https://img.media.jio.com/tvpimages/6/81/304056_1764335714292_l_medium.jpg" tvg-name="Sonic" group-title="Kids",Sonic
+https://catlist.x86.pp.ua/live/dash/sonic_Hindi_MOB.m3u8
+#EXTINF:-1 tvg-id="3507" tvg-logo="https://img.media.jio.com/tvpimages/20/59/300270_1753198448999_l_medium.jpg" tvg-name="Sony YAY" group-title="Kids",Sony YAY
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fsxcce.dpdns.org%2Fjpf%2Fm%2FSonyYAYHin_MOB.m3u8
+#EXTINF:-1 tvg-id="1392" tvg-logo="https://img.media.jio.com/tvpimages/49/37/302079_1753198865170_l_medium.jpg" tvg-name="Super Hungama" group-title="Kids",Super Hungama
+https://catlist.x86.pp.ua/live/dash/Super_Hungama_MOB.m3u8
+#EXTINF:-1 tvg-id="3022" tvg-logo="https://img.media.jio.com/imagespublic/25/94/301679_1713349270578_l_medium.jpg" tvg-name="Unique Tv" group-title="Kids",Unique Tv
+https://catlist.x86.pp.ua/live/dash/Unique_Tv_MOB.m3u8
+#EXTINF:-1 tvg-id="3321" tvg-logo="https://img.media.jio.com/tvpimages/95/12/302145_1753190993517_l_medium.jpg" tvg-name="ZB Cartoon" group-title="Kids",ZB Cartoon
+https://sxcce.dpdns.org/jtv/302145.m3u8
+#EXTINF:-1 tvg-id="286" tvg-logo="https://img.media.jio.com/tvpimages/26/73/304073_1765355359653_l_medium.jpg" tvg-name="Animal Planet HD" group-title="Discovery & Info",Animal Planet HD
+https://catlist.x86.pp.ua/live/dash/AnimalPlanetHDHin_MOB.m3u8
+#EXTINF:-1 tvg-id="580" tvg-logo="https://img.media.jio.com/imagespublic/40/72/DDbharati_1574667855475_tv.jpg" tvg-name="DD bharati" group-title="Discovery & Info",DD bharati
+https://catlist.x86.pp.ua/live/dash/DD_bharati_MOB.m3u8
+#EXTINF:-1 tvg-id="583" tvg-logo="https://img.media.jio.com/imagespublic/54/16/DDKisan_1579504993599_tv.jpg" tvg-name="DD Kisan" group-title="Discovery & Info",DD Kisan
+https://catlist.x86.pp.ua/live/dash/DD_Kisan_MOB.m3u8
+#EXTINF:-1 tvg-id="575" tvg-logo="https://img.media.jio.com/imagespublic/43/25/301579_1707144383253_l_medium.jpg" tvg-name="Discovery Channel" group-title="Discovery & Info",Discovery Channel
+https://catlist.x86.pp.ua/live/dash/Discovery_Channel_Hindi_MOB.m3u8
+#EXTINF:-1 tvg-id="463" tvg-logo="https://img.media.jio.com/tvpimages/67/36/304072_1765355351193_l_medium.jpg" tvg-name="Discovery HD" group-title="Discovery & Info",Discovery HD
+https://catlist.x86.pp.ua/live/dash/DiscoveryHDHin_MOB.m3u8
+#EXTINF:-1 tvg-id="568" tvg-logo="https://img.media.jio.com/tvpimages/60/63/304070_1765355335488_l_medium.jpg" tvg-name="Discovery Science" group-title="Discovery & Info",Discovery Science
+https://catlist.x86.pp.ua/live/dash/DiscoveryScienceHin_MOB.m3u8
+#EXTINF:-1 tvg-id="541" tvg-logo="https://img.media.jio.com/imagespublic/6/4/301588_1703069228957_l_medium.jpg" tvg-name="Discovery Turbo" group-title="Discovery & Info",Discovery Turbo
+https://catlist.x86.pp.ua/live/dash/Discovery_Turbo_MOB.m3u8
+#EXTINF:-1 tvg-id="3402" tvg-logo="https://img.media.jio.com/tvpimages/23/59/304049_1761926682408_l_medium.jpg" tvg-name="DocuBay" group-title="Discovery & Info",DocuBay
+https://catlist.x86.pp.ua/live/dash/DocuBay_MOB.m3u8
+#EXTINF:-1 tvg-id="3382" tvg-logo="https://img.media.jio.com/tvpimages/19/79/304031_1776850532597_l_medium.jpg" tvg-name="EPIC TV" group-title="Discovery & Info",EPIC TV
+https://catlist.x86.pp.ua/live/dash/EPIC_TV_MOB.m3u8
+#EXTINF:-1 tvg-id="3383" tvg-logo="https://img.media.jio.com/tvpimages/28/70/304032_1776850606991_l_medium.jpg" tvg-name="Epic Bharat" group-title="Discovery & Info",Epic Bharat
+https://catlist.x86.pp.ua/live/dash/Nazara_MOB.m3u8
+#EXTINF:-1 tvg-id="146" tvg-logo="https://img.media.jio.com/tvpimages/73/77/300210_1752672875652_l_medium.jpg" tvg-name="History TV18 HD" group-title="Discovery & Info",History TV18 HD
+https://catlist.x86.pp.ua/live/dash/History_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="3389" tvg-logo="https://img.media.jio.com/tvpimages/18/14/304036_1760012029115_l_medium.jpg" tvg-name="INWILD" group-title="Discovery & Info",INWILD
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2FInwild%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="3435" tvg-logo="https://img.media.jio.com/tvpimages/93/19/304065_1764845468629_l_medium.jpg" tvg-name="Investigation Discovery HD" group-title="Discovery & Info",Investigation Discovery HD
+https://catlist.x86.pp.ua/live/dash/IDHDHindi_MOB.m3u8
+#EXTINF:-1 tvg-id="1332" tvg-logo="https://img.media.jio.com/tvpimages/45/25/302089_1749663475993_l_medium.jpg" tvg-name="Nat Geo Wild HD" group-title="Discovery & Info",Nat Geo Wild HD
+https://catlist.x86.pp.ua/live/dash/Nat_Geo_Wild_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="1335" tvg-logo="https://img.media.jio.com/tvpimages/23/80/302076_1753203682244_l_medium.jpg" tvg-name="National Geographic HD" group-title="Discovery & Info",National Geographic HD
+https://catlist.x86.pp.ua/live/dash/National_Geographic_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="1666" tvg-logo="https://img.media.jio.com/tvpimages/60/36/301514_1754938540423_l_medium.jpg" tvg-name="Safari TV" group-title="Discovery & Info",Safari TV
+https://catlist.x86.pp.ua/live/dash/Safari_TV_MOB.m3u8
+#EXTINF:-1 tvg-id="823" tvg-logo="https://img.media.jio.com/tvpimages/70/82/304242_1787560792651_l_medium.jpg" tvg-name="Sony BBC Earth HD" group-title="Discovery & Info",Sony BBC Earth HD
+https://catlist.x86.pp.ua/live/dash/SonyBBCEarthHin_MOB.m3u8
+#EXTINF:-1 tvg-id="164" tvg-logo="https://img.media.jio.com/imagespublic/3/93/301140_1707144971993_l_medium.jpg" tvg-name="TravelXP HD" group-title="Discovery & Info",TravelXP HD
+https://catlist.x86.pp.ua/live/dash/Travel_XP_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="2437" tvg-logo="https://img.media.jio.com/imagespublic/19/3/301364_1680015421724_l_medium.jpg" tvg-name="Wild Earth" group-title="Discovery & Info",Wild Earth
+https://catlist.x86.pp.ua/live/dash/Wild_Earth_MOB.m3u8
+#EXTINF:-1 tvg-id="204" tvg-logo="https://img.media.jio.com/imagespublic/17/8/DDSports_1579505057008_tv.jpg" tvg-name="DD Sports" group-title="Sports - India",DD Sports
+https://catlist.x86.pp.ua/live/dash/DD_Sports_MOB.m3u8
+#EXTINF:-1 tvg-id="875" tvg-logo="https://img.media.jio.com/tvpimages/16/0/301591_1764577877332_l_medium.jpg" tvg-name="Eurosport HD" group-title="Sports - India",Eurosport HD
+https://catlist.x86.pp.ua/live/dash/Dsports_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="1163" tvg-logo="https://img.media.jio.com/imagespublic/51/6/301001_1639463615821_l_medium.jpg" tvg-name="JioGames HD" group-title="Sports - India",JioGames HD
+https://catlist.x86.pp.ua/live/dash/Jio_Esports_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="2779" tvg-logo="https://img.media.jio.com/imagespublic/5/33/301505_1690829110703_l_medium.jpg" tvg-name="Red Bull TV" group-title="Sports - India",Red Bull TV
+https://catlist.x86.pp.ua/live/dash/Red_Bull_TV_MOB.m3u8
+#EXTINF:-1 tvg-id="577030" tvg-logo="https://img.media.jio.com/tvpimages/5/8/300256_1795368509683_l_medium.jpg" tvg-name="Sony Sports Ten 1 HD" group-title="Sports - India",Sony Sports Ten 1 HD
+https://catlist.x86.pp.ua/live/dash/Ten_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="576926" tvg-logo="https://img.media.jio.com/tvpimages/94/91/300273_1794527732203_l_medium.jpg" tvg-name="Sony Sports Ten 2 HD" group-title="Sports - India",Sony Sports Ten 2 HD
+https://catlist.x86.pp.ua/live/dash/Ten2_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="577223" tvg-logo="https://img.media.jio.com/tvpimages/1/58/300255_1795257251293_l_medium.jpg" tvg-name="Sony Sports Ten 3 Hindi HD" group-title="Sports - India",Sony Sports Ten 3 Hindi HD
+https://catlist.x86.pp.ua/live/dash/Ten3_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="576975" tvg-logo="https://img.media.jio.com/tvpimages/31/97/300258_1794527778952_l_medium.jpg" tvg-name="Sony Sports Ten 5 HD" group-title="Sports - India",Sony Sports Ten 5 HD
+https://catlist.x86.pp.ua/live/dash/Six_HD_MOB.m3u8
+#EXTINF:-1 tvg-id="577418" tvg-logo="https://img.media.jio.com/tvpimages/76/32/301981_1749665664018_l_medium.jpg" tvg-name="Star Sports 1 HD" group-title="Sports - India",Star Sports 1 HD
+https://catlist.x86.pp.ua/live/dash/Star_Sports_1_MOB.m3u8
+#EXTINF:-1 tvg-id="576985" tvg-logo="https://img.media.jio.com/tvpimages/13/81/302112_1753186301051_l_medium.jpg" tvg-name="Star Sports 1 Hindi" group-title="Sports - India",Star Sports 1 Hindi
+https://catlist.x86.pp.ua/live/dash/Star_Sports_1_Hindi_MOB.m3u8
+#EXTINF:-1 tvg-id="577427" tvg-logo="https://img.media.jio.com/tvpimages/41/51/301983_1768757796137_l_medium.jpg" tvg-name="Star Sports 2 HD" group-title="Sports - India",Star Sports 2 HD
+https://catlist.x86.pp.ua/live/dash/Star_Sports_HD2_MOB.m3u8
+#EXTINF:-1 tvg-id="1984" tvg-logo="https://img.media.jio.com/tvpimages/56/36/301229_1760688473714_l_medium.jpg" tvg-name="Star Sports 2 Hindi HD" group-title="Sports - India",Star Sports 2 Hindi HD
+https://catlist.x86.pp.ua/live/dash/StarSportsHD2Hin_MOB.m3u8
+#EXTINF:-1 tvg-id="577296" tvg-logo="https://img.media.jio.com/tvpimages/78/2/302117_1753186010525_l_medium.jpg" tvg-name="Star Sports 3" group-title="Sports - India",Star Sports 3
+https://catlist.x86.pp.ua/live/dash/Star_Sports_3_MOB.m3u8
+#EXTINF:-1 tvg-id="1998" tvg-logo="https://img.media.jio.com/tvpimages/88/40/301246_1760689455059_l_medium.jpg" tvg-name="Star Sports Khel" group-title="Sports - India",Star Sports Khel
+https://catlist.x86.pp.ua/live/dash/StarSportsKhel_MOB.m3u8
+#EXTINF:-1 tvg-id="577046" tvg-logo="https://img.media.jio.com/tvpimages/96/65/302113_1753203781039_l_medium.jpg" tvg-name="Star Sports Select 1 HD" group-title="Sports - India",Star Sports Select 1 HD
+https://catlist.x86.pp.ua/live/dash/Star_Sports_Select_HD_1_MOB.m3u8
+#EXTINF:-1 tvg-id="576988" tvg-logo="https://img.media.jio.com/tvpimages/98/79/302114_1763719750811_l_medium.jpg" tvg-name="Star Sports Select 2 HD" group-title="Sports - India",Star Sports Select 2 HD
+https://catlist.x86.pp.ua/live/dash/Star_Sports_Select_HD_2_MOB.m3u8
+#EXTINF:-1 tvg-id="587" tvg-logo="https://img.media.jio.com/imagespublic/64/77/9XM_1570454383418_tv.jpg" tvg-name="9XM" group-title="Music - Hindi/Marathi",9XM
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2F9xm%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="440" tvg-logo="https://img.media.jio.com/imagespublic/69/32/9XJalwa_1574666782307_tv.jpg" tvg-name="9X Jalwa" group-title="Music - Hindi/Marathi",9X Jalwa
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2F9XJalwa%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="441" tvg-logo="https://img.media.jio.com/imagespublic/29/31/9xJhakaas_1574666857786_tv.jpg" tvg-name="9x Jhakaas" group-title="Music - Hindi/Marathi",9x Jhakaas
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2F9xjhakaas%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="183" tvg-logo="https://img.media.jio.com/tvpimages/30/10/300003_1754934494562_l_medium.jpg" tvg-name="B4U Music" group-title="Music - Hindi/Marathi",B4U Music
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2Fb4u_music%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="2252" tvg-logo="https://img.media.jio.com/imagespublic/85/33/301319_1673262324019_l_medium.jpg" tvg-name="Desi Music Station" group-title="Music - Hindi/Marathi",Desi Music Station
+https://catlist.x86.pp.ua/live/dash/Desi_Music_Station_MOB.m3u8
+#EXTINF:-1 tvg-id="591" tvg-logo="https://img.media.jio.com/imagespublic/31/44/E24_1570454462797_tv.jpg" tvg-name="E24" group-title="Music - Hindi/Marathi",E24
+https://catlist.x86.pp.ua/live/dash/E_24_MOB.m3u8
+#EXTINF:-1 tvg-id="742" tvg-logo="https://img.media.jio.com/imagespublic/44/63/301444_1686244401270_l_medium.jpg" tvg-name="mh1 (Music)" group-title="Music - Hindi/Marathi",mh1 (Music)
+https://catlist.x86.pp.ua/live/dash/mh1_Music_MOB.m3u8
+#EXTINF:-1 tvg-id="248" tvg-logo="https://img.media.jio.com/tvpimages/80/54/301548_1753255937123_l_medium.jpg" tvg-name="MTV HD" group-title="Music - Hindi/Marathi",MTV HD
+https://catlist.x86.pp.ua/live/dash/MTV_HD_Plus_MOB.m3u8
+#EXTINF:-1 tvg-id="250" tvg-logo="https://img.media.jio.com/imagespublic/18/48/MusicIndia_1574670346709_tv.jpg" tvg-name="Music India" group-title="Music - Hindi/Marathi",Music India
+https://catlist.x86.pp.ua/live/dash/Music_India_MOB.m3u8
+#EXTINF:-1 tvg-id="3343" tvg-logo="https://img.media.jio.com/tvpimages/16/34/302705_1756192939055_l_medium.jpg" tvg-name="NH BollyRaga" group-title="Music - Hindi/Marathi",NH BollyRaga
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2Fblyrag%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="735" tvg-logo="https://img.media.jio.com/imagespublic/16/51/SangeetMarathi_1574695340752_tv.jpg" tvg-name="Sangeet Marathi" group-title="Music - Hindi/Marathi",Sangeet Marathi
+https://catlist.x86.pp.ua/live/dash/Sangeet_Marathi_MOB.m3u8
+#EXTINF:-1 tvg-id="3074" tvg-logo="https://img.media.jio.com/imagespublic/36/1/301764_1721227877270_l_medium.jpg" tvg-name="Shemaroo Filmy Gaane" group-title="Music - Hindi/Marathi",Shemaroo Filmy Gaane
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2Fsmrfgn%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="2753" tvg-logo="https://img.media.jio.com/tvpimages/89/72/301434_1784902415511_l_medium.jpg" tvg-name="YRF Music" group-title="Music - Hindi/Marathi",YRF Music
+https://catlist.x86.pp.ua/live/dash/YRF_Music_MOB.m3u8
+#EXTINF:-1 tvg-id="585" tvg-logo="https://img.media.jio.com/tvpimages/4/8/300314_1768297504479_l_medium.jpg" tvg-name="Zing" group-title="Music - Hindi/Marathi",Zing
+https://catlist.x86.pp.ua/live/dash/ZeeZing_MOB.m3u8
+#EXTINF:-1 tvg-id="592" tvg-logo="https://img.media.jio.com/tvpimages/60/15/301151_1761908169153_l_medium.jpg" tvg-name="ZOOM" group-title="Music - Hindi/Marathi",ZOOM
+https://catlist.x86.pp.ua/live/dash/Zoom_MOB.m3u8
+#EXTINF:-1 tvg-id="175" tvg-logo="https://img.media.jio.com/imagespublic/17/63/Aastha_1570454431609_tv.jpg" tvg-name="Aastha" group-title="Devotional - Hindi",Aastha
+https://catlist.x86.pp.ua/live/dash/Aastha_MOB.m3u8
+#EXTINF:-1 tvg-id="594" tvg-logo="https://img.media.jio.com/imagespublic/0/67/AasthaBhajan_1574669835807_tv.jpg" tvg-name="Aastha Bhajan" group-title="Devotional - Hindi",Aastha Bhajan
+https://catlist.x86.pp.ua/live/dash/Aastha_Bhajan_MOB.m3u8
+#EXTINF:-1 tvg-id="1901" tvg-logo="https://img.media.jio.com/tvpimages/76/73/301570_1754933906907_l_medium.jpg" tvg-name="Adhyatam TV" group-title="Devotional - Hindi",Adhyatam TV
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2Fadhyatmatv%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="777" tvg-logo="https://img.media.jio.com/imagespublic/47/40/AradhanaTV_1574690982403_tv.jpg" tvg-name="Aradhana TV" group-title="Devotional - Hindi",Aradhana TV
+https://catlist.x86.pp.ua/live/dash/Aradhana_TV_MOB.m3u8
+#EXTINF:-1 tvg-id="776" tvg-logo="https://img.media.jio.com/imagespublic/77/64/301361_1680015056295_l_medium.jpg" tvg-name="Bhakti TV" group-title="Devotional - Hindi",Bhakti TV
+https://catlist.x86.pp.ua/live/dash/Bhakti_TV_MOB.m3u8
+#EXTINF:-1 tvg-id="1549" tvg-logo="https://img.media.jio.com/imagespublic/51/62/301677_1712839212118_l_medium.jpg" tvg-name="Dharm Granth TV" group-title="Devotional - Hindi",Dharm Granth TV
+https://catlist.x86.pp.ua/live/dash/DharmGranth_TV_MOB.m3u8
+#EXTINF:-1 tvg-id="801" tvg-logo="https://img.media.jio.com/imagespublic/17/23/301483_1689783529535_l_medium.jpg" tvg-name="Divya" group-title="Devotional - Hindi",Divya
+https://catlist.x86.pp.ua/live/dash/Divya_TV_MOB.m3u8
+#EXTINF:-1 tvg-id="3589" tvg-logo="https://img.media.jio.com/tvpimages/55/28/304245_1787644942528_l_medium.jpg" tvg-name="Divya Bhajan" group-title="Devotional - Hindi",Divya Bhajan
+https://catlist.x86.pp.ua/live/dash/DivyaBhajan_MOB.m3u8
+#EXTINF:-1 tvg-id="934" tvg-logo="https://img.media.jio.com/imagespublic/61/54/301252_1652172578667_l_medium.jpg" tvg-name="Divya Vani" group-title="Devotional - Hindi",Divya Vani
+https://catlist.x86.pp.ua/live/dash/Divya_Vani_MOB.m3u8
+#EXTINF:-1 tvg-id="879" tvg-logo="https://img.media.jio.com/imagespublic/82/70/300523_1621491407657_l_medium.jpg" tvg-name="Hare krsna" group-title="Devotional - Hindi",Hare krsna
+https://catlist.x86.pp.ua/live/dash/Harekrsna_MOB.m3u8
+#EXTINF:-1 tvg-id="1193" tvg-logo="https://img.media.jio.com/imagespublic/50/53/HareKrsnaMusic_1600933700868_tv.jpg" tvg-name="Hare Krsna Music" group-title="Devotional - Hindi",Hare Krsna Music
+https://catlist.x86.pp.ua/live/dash/Hare_Krsna_music_MOB.m3u8
+#EXTINF:-1 tvg-id="1212" tvg-logo="https://img.media.jio.com/imagespublic/16/26/HareKrsnaPravachan_1600933872173_tv.jpg" tvg-name="Hare Krsna Pravachan" group-title="Devotional - Hindi",Hare Krsna Pravachan
+https://catlist.x86.pp.ua/live/dash/Hare_Krsna_Pravachan_MOB.m3u8
+#EXTINF:-1 tvg-id="601" tvg-logo="https://img.media.jio.com/imagespublic/4/53/IshwarTV_1574670480782_tv.jpg" tvg-name="Ishwar TV" group-title="Devotional - Hindi",Ishwar TV
+https://catlist.x86.pp.ua/live/dash/Ishwar_TV_MOB.m3u8
+#EXTINF:-1 tvg-id="3178" tvg-logo="https://img.media.jio.com/tvpimages/56/87/301898_1732844420891_l_medium.jpg" tvg-name="Ishwar Vani Tv" group-title="Devotional - Hindi",Ishwar Vani Tv
+https://catlist.x86.pp.ua/live/dash/Ishwar_Vani_Tv_MOB.m3u8
+#EXTINF:-1 tvg-id="3279" tvg-logo="https://img.media.jio.com/tvpimages/80/33/302059_1753185674474_l_medium.jpg" tvg-name="OM TV" group-title="Devotional - Hindi",OM TV
+https://catlist.x86.pp.ua/live/dash/OM_TV_MOB.m3u8
+#EXTINF:-1 tvg-id="3162" tvg-logo="https://img.media.jio.com/imagespublic/8/22/301877_1730809223047_l_medium.jpg" tvg-name="Prabhu Vani Tv" group-title="Devotional - Hindi",Prabhu Vani Tv
+https://catlist.x86.pp.ua/live/dash/Prabhu_Vani_Tv_MOB.m3u8
+#EXTINF:-1 tvg-id="1278" tvg-logo="https://img.media.jio.com/imagespublic/29/73/301430_1685010043997_l_medium.jpg" tvg-name="Prarthana Bhawan" group-title="Devotional - Hindi",Prarthana Bhawan
+https://catlist.x86.pp.ua/live/dash/Prarthana_Bhawan_MOB.m3u8
+#EXTINF:-1 tvg-id="2917" tvg-logo="https://img.media.jio.com/tvpimages/62/85/301597_1754938507146_l_medium.jpg" tvg-name="Sadhna Gold" group-title="Devotional - Hindi",Sadhna Gold
+https://catlist.x86.pp.ua/live/dash/Sadhna_Gold_MOB.m3u8
+#EXTINF:-1 tvg-id="593" tvg-logo="https://img.media.jio.com/imagespublic/1/33/Sadhna_1574671241770_tv.jpg" tvg-name="Sadhna TV" group-title="Devotional - Hindi",Sadhna TV
+https://catlist.x86.pp.ua/live/dash/Sadhna_MOB.m3u8
+#EXTINF:-1 tvg-id="1554" tvg-logo="https://img.media.jio.com/imagespublic/35/28/301450_1686856171196_l_medium.jpg" tvg-name="Sanatan TV" group-title="Devotional - Hindi",Sanatan TV
+https://catlist.x86.pp.ua/live/stream?url=https%3A%2F%2Fjiotvbpkmob.cdn.jio.com%2Fbpk-tv%2Fsanatan%2FHLSPartner%2Findex.m3u8
+#EXTINF:-1 tvg-id="288" tvg-logo="https://img.media.jio.com/imagespublic/70/88/Sanskar_1574671350122_tv.jpg" tvg-name="Sanskar" group-title="Devotional - Hindi",Sanskar
+https://catlist.x86.pp.ua/live/dash/Sanskar_MOB.m3u8
+#EXTINF:-1 tvg-id="597" tvg-logo="https://img.media.jio.com/imagespublic/20/11/SatsangTV_1574671424069_tv.jpg" tvg-name="Satsang TV" group-title="Devotional - Hindi",Satsang TV
+https://catlist.x86.pp.ua/live/dash/Satsang_TV_MOB.m3u8
+#EXTINF:-1 tvg-id="1077" tvg-logo="https://img.media.jio.com/imagespublic/63/87/301243_1650271385279_l_medium.jpg" tvg-name="Sharnam TV" group-title="Devotional - Hindi",Sharnam TV
+https://catlist.x86.pp.ua/live/dash/Lord_Buddha_MOB.m3u8
+#EXTINF:-1 tvg-id="3493" tvg-logo="https://img.media.jio.com/tvpimages/74/30/304118_1771431598155_l_medium.jpg" tvg-name="Shree Sanatan TV" group-title="Devotional - Hindi",Shree Sanatan TV
+https://catlist.x86.pp.ua/live/dash/ShreeSanatan_TV_MOB.m3u8
+#EXTINF:-1 tvg-id="828" tvg-logo="https://img.media.jio.com/imagespublic/86/66/ShubhTV_1574668925305_tv.jpg" tvg-name="Shubh TV" group-title="Devotional - Hindi",Shubh TV
+https://catlist.x86.pp.ua/live/dash/Shubh_TV_MOB.m3u8
+#EXTINF:-1 tvg-id="856" tvg-logo="https://img.media.jio.com/imagespublic/57/29/VedicTV_1574692964623_tv.jpg" tvg-name="Vedic" group-title="Devotional - Hindi",Vedic
+https://catlist.x86.pp.ua/live/dash/Vedic_TV_MOB.m3u8

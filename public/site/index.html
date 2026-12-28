@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catlist — Your OTT lineup, loaded</title>
+  <meta name="description" content="Catlist sorts ten streaming hubs into clean Movies and Series rows for Nuvio, plus a Stremio addon manifest and live Jio TV playlist with a matching XMLTV guide.">
+  <meta name="theme-color" content="#FFA033">
+  <meta property="og:title" content="Catlist — Your OTT lineup, loaded">
+  <meta property="og:description" content="Ten OTT hubs, two clean rows each, plus live Jio TV channels and a matching XMLTV guide.">
+  <meta property="og:image" content="{{ORIGIN}}/logo.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="preload" href="/site/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/site/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site/landing.css?v={{CSS_VERSION}}">
+</head>
+<body>
+  <div class="page-grid" aria-hidden="true"></div>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Catlist home">
+      <img src="/logo.png" alt="" width="40" height="40" class="brand-logo">
+      <span class="brand-name">CATLIST</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Page sections">
+      <a href="#catalog">Catalog</a>
+      <a href="#collections">Collections</a>
+      <a href="#jiotv">Jio TV</a>
+      <a href="#epg">EPG</a>
+    </nav>
+
+    <div class="header-badge">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>STREMIO + NUVIO</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>CATLIST // OTT LINEUP</p>
+        <h1 id="hero-title">Your OTT<br>lineup, <span class="hl">loaded.</span></h1>
+        <p class="hero-sub">Ten streaming hubs, two clean rows each — Movies and Series. Import the collection in Nuvio, or add the Catlist manifest in Stremio.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#links">Get the links <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-secondary" href="/live/jiotv.m3u" target="_blank" rel="noopener">Open live playlist <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <dl class="stats" aria-label="Collection stats">
+          <div class="stat">
+            <dt>OTT hubs</dt>
+            <dd>{{HUBS}}</dd>
+          </div>
+          <div class="stat">
+            <dt>Movie + series rows</dt>
+            <dd>{{ROWS}}</dd>
+          </div>
+          <div class="stat">
+            <dt>Live channels</dt>
+            <dd>{{CHANNELS}}</dd>
+          </div>
+          <div class="stat">
+            <dt>Badged artwork</dt>
+            <dd>HD</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="arcade">
+          <span class="corner corner-tl"></span>
+          <span class="corner corner-tr"></span>
+          <span class="corner corner-bl"></span>
+          <span class="corner corner-br"></span>
+
+          <div class="arcade-top">
+            <span class="arcade-dots"><i></i><i></i><i></i></span>
+            <span>CATLIST // COLLECTION</span>
+            <span class="arcade-online"><i></i>ONLINE</span>
+          </div>
+
+          <div class="arcade-screen">
+            <img src="/logo.png" alt="" width="78" height="78" class="screen-logo">
+            <span class="screen-chip">{{HUBS}} HUBS</span>
+
+            <div class="deck">
+              <div class="deck-card deck-card-1">
+                <img src="/collections/netflix-banner.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+              </div>
+              <div class="deck-card deck-card-2">
+                <img src="/collections/prime-banner.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+              </div>
+              <div class="deck-card deck-card-3">
+                <img src="/collections/jiohotstar-banner.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <div class="screen-scan" aria-hidden="true"></div>
+          </div>
+
+          <div class="arcade-bar">
+            <div class="arcade-progress">
+              <span class="arcade-label">COLLECTION READY</span>
+              <span class="xp" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </span>
+            </div>
+            <span class="arcade-level">LVL {{HUBS}}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="links" id="links" aria-labelledby="links-title">
+      <div class="links-head">
+        <div>
+          <p class="section-kicker">QUICK LINKS</p>
+          <h2 id="links-title">Pick a link. Paste. Play.</h2>
+        </div>
+        <p class="links-note">Four clean endpoints for Stremio, Nuvio and your IPTV player. Use the same URLs — they stay up to date.</p>
+      </div>
+
+      <div class="endpoint-grid">
+        <section class="manifest-section endpoint-card" id="catalog" aria-labelledby="catalog-title">
+          <div class="endpoint-top">
+            <span class="endpoint-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>
+              </svg>
+            </span>
+            <div class="endpoint-id">
+              <span class="endpoint-index">01</span>
+              <span class="endpoint-kind">Stremio addon</span>
+            </div>
+            <span class="endpoint-chip">MANIFEST</span>
+          </div>
+
+          <h2 id="catalog-title">Stremio catalog.</h2>
+          <p class="section-note">Install the Catlist addon in Stremio using this manifest URL.</p>
+
+          <div class="endpoint-link">
+            <code class="manifest-url" title="{{ORIGIN}}/manifest.json">{{ORIGIN}}/<wbr>manifest.json</code>
+            <button class="copy-btn" type="button" data-copy="{{ORIGIN}}/manifest.json" data-name="Catalog manifest link">
+              <svg class="icon-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <svg class="icon-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4.5 4.5L19 7"/>
+              </svg>
+              <span class="copy-label">Copy manifest</span>
+            </button>
+          </div>
+
+          <div class="endpoint-foot">
+            <a class="manifest-open" href="/manifest.json" target="_blank" rel="noopener">Open manifest <span aria-hidden="true">↗</span></a>
+            <span class="endpoint-meta">JSON endpoint</span>
+          </div>
+        </section>
+
+        <section class="manifest-section endpoint-card" id="collections" aria-labelledby="collections-title">
+          <div class="endpoint-top">
+            <span class="endpoint-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+            </span>
+            <div class="endpoint-id">
+              <span class="endpoint-index">02</span>
+              <span class="endpoint-kind">Nuvio lineup</span>
+            </div>
+            <span class="endpoint-chip">JSON</span>
+          </div>
+
+          <h2 id="collections-title">Nuvio collections.</h2>
+          <p class="section-note">Ten OTT hubs with Movies and Series rows, ready to import into Nuvio.</p>
+
+          <div class="endpoint-link">
+            <code class="manifest-url" title="{{ORIGIN}}/nuvio-collections.json">{{ORIGIN}}/<wbr>nuvio-collections.json</code>
+            <button class="copy-btn" type="button" data-copy="{{ORIGIN}}/nuvio-collections.json" data-name="Collections link">
+              <svg class="icon-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <svg class="icon-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4.5 4.5L19 7"/>
+              </svg>
+              <span class="copy-label">Copy JSON</span>
+            </button>
+          </div>
+
+          <div class="endpoint-foot">
+            <a class="manifest-open" href="/nuvio-collections.json" target="_blank" rel="noopener">Open JSON <span aria-hidden="true">↗</span></a>
+            <span class="endpoint-meta">Nuvio collection file</span>
+          </div>
+        </section>
+
+        <section class="manifest-section endpoint-card" id="jiotv" aria-labelledby="jiotv-title">
+          <div class="endpoint-top">
+            <span class="endpoint-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="4" width="19" height="14" rx="2"/>
+                <path d="m10 8.5 4.5 2.5-4.5 2.5z"/>
+                <path d="M8 21h8"/>
+              </svg>
+            </span>
+            <div class="endpoint-id">
+              <span class="endpoint-index">03</span>
+              <span class="endpoint-kind">Live channels</span>
+            </div>
+            <span class="endpoint-chip">M3U</span>
+          </div>
+
+          <h2 id="jiotv-title">Jio TV channels.</h2>
+          <p class="section-note">{{CHANNELS}} channels, refreshed automatically. Paste the M3U into any IPTV player.</p>
+
+          <div class="endpoint-link">
+            <code class="manifest-url" title="{{ORIGIN}}/live/jiotv.m3u">{{ORIGIN}}/<wbr>live/<wbr>jiotv.m3u</code>
+            <button class="copy-btn" type="button" data-copy="{{ORIGIN}}/live/jiotv.m3u" data-name="JioTV playlist link">
+              <svg class="icon-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <svg class="icon-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4.5 4.5L19 7"/>
+              </svg>
+              <span class="copy-label">Copy M3U</span>
+            </button>
+          </div>
+
+          <div class="endpoint-foot">
+            <a class="manifest-open" href="/tv">Watch in browser <span aria-hidden="true">↗</span></a>
+            <a class="manifest-open" href="/live/jiotv.m3u" target="_blank" rel="noopener">Open playlist <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+
+        <section class="manifest-section endpoint-card" id="epg" aria-labelledby="epg-title">
+          <div class="endpoint-top">
+            <span class="endpoint-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4.5" width="18" height="16" rx="2"/>
+                <path d="M8 2.5v4M16 2.5v4M3 9.5h18M7.5 13.5h3M13.5 13.5h3M7.5 17h3"/>
+              </svg>
+            </span>
+            <div class="endpoint-id">
+              <span class="endpoint-index">04</span>
+              <span class="endpoint-kind">TV guide</span>
+            </div>
+            <span class="endpoint-chip">XMLTV</span>
+          </div>
+
+          <h2 id="epg-title">Custom EPG guide.</h2>
+          <p class="section-note">XMLTV matched to every playlist channel ID and refreshed in the background.</p>
+
+          <div class="endpoint-link">
+            <code class="manifest-url" title="{{ORIGIN}}/live/epg.xml.gz">{{ORIGIN}}/<wbr>live/<wbr>epg.xml.gz</code>
+            <button class="copy-btn" type="button" data-copy="{{ORIGIN}}/live/epg.xml.gz" data-name="JioTV EPG link">
+              <svg class="icon-copy" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <svg class="icon-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4.5 4.5L19 7"/>
+              </svg>
+              <span class="copy-label">Copy EPG</span>
+            </button>
+          </div>
+
+          <div class="endpoint-foot">
+            <a class="manifest-open" href="/live/epg.xml" target="_blank" rel="noopener">Open guide <span aria-hidden="true">↗</span></a>
+            <span class="endpoint-meta">Gzipped XMLTV</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="refresh-note">
+        <span class="refresh-dot" aria-hidden="true"></span>
+        <p><strong>Always current.</strong> Playlist refreshes every 6 hours; the EPG refreshes every 3 hours. Keep using the same links.</p>
+        <a href="/live/status.json" target="_blank" rel="noopener">View status <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="/logo.png" alt="" width="22" height="22">
+      <span>CATLIST</span>
+    </div>
+    <p>Curated Indian + global OTT catalogs for Stremio &amp; Nuvio.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/site/landing.js?v={{JS_VERSION}}" defer></script>
+</body>
+</html>

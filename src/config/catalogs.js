@@ -6,7 +6,7 @@
  * Every catalog is served 20 items per page and supports the `skip` extra.
  * `source` can be:
  *   - "tmdb"    : TMDB /discover query (params below)
- *   - "hero"    : custom Top 10 builder (backdrop + logo + badged poster)
+ *   - "hero"    : ranked India trending builder (backdrop + logo + badged poster)
  *   - "mdblist" : MDBList list with a TMDB discover fallback
  */
 
@@ -65,13 +65,13 @@ const HOME_CATALOGS = [
   {
     id: "hero_top10_movies",
     type: "movie",
-    name: "Top 10 Movies in India",
+    name: "Trending Movies in India",
     source: "hero",
   },
   {
     id: "hero_top10_series",
     type: "series",
-    name: "Top 10 Series in India",
+    name: "Trending Series in India",
     source: "hero",
   },
   {

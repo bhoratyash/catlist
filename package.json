@@ -1,6 +1,6 @@
 {
   "name": "catlist",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Catlist - Stremio & Nuvio catalog addon for Indian and global OTT content",
   "main": "src/server.js",

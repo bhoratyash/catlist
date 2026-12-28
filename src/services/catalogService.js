@@ -37,9 +37,17 @@ const {
 
 const MDBLIST_BASE = "https://api.mdblist.com";
 const PAGE_SIZE = 20;
-const HERO_SIZE = 10;
+const HERO_SIZE = 50;
+const HERO_CACHE_VERSION = "v3";
+const HERO_INDIA_QUOTA = Math.ceil(HERO_SIZE / 2);
+const HERO_GLOBAL_QUOTA = HERO_SIZE - HERO_INDIA_QUOTA;
 const SPARSE_THRESHOLD = 12;
-const HERO_ENRICH_LIMIT = 40;
+const HERO_ENRICH_LIMIT = 120;
+const HERO_ENRICH_STOP = 100;
+const HERO_ENRICH_BUFFER = 10;
+const HERO_SOURCE_PAGES = 3;
+const HERO_BUZZ_PAGES = 2;
+const HERO_BUZZ_PER_GROUP = 12;
 const SEARCH_TTL_MS = 6 * 60 * 60 * 1000;
 
 // Rolling fresh window for OTT rows: the last 12 months lead each region.
@@ -266,57 +274,227 @@ function monthsAgoISO(days) {
     .slice(0, 10);
 }
 
-function heroParams(type) {
+function heroParams(type, { india = false } = {}) {
   const base = type === "movie" ? HERO_QUERY : HERO_SERIES_QUERY;
   const dateKey =
     type === "movie" ? "primary_release_date_gte" : "first_air_date_gte";
-  return {
+  const params = {
     ...base,
     [dateKey]: monthsAgoISO(type === "movie" ? 548 : 730),
     with_watch_providers: providerService.heroProviderString(),
   };
+  if (india) params.with_origin_country = "IN";
+  return params;
 }
 
-/** Merge daily trending with recent IN-provider discover, interleaved. */
+// Indian series need a wider date window: the recent 2-year slice only has
+// about 19 titles, which is not enough for a balanced half-Indian row.
+function heroIndiaQueries(type) {
+  const recent = heroParams(type, { india: true });
+  if (type !== "series") return [recent];
+  return [
+    recent,
+    { ...recent, first_air_date_gte: monthsAgoISO(365 * 6) },
+  ];
+}
+
+// Recent popularity with no OTT-provider filter: theatrical releases and
+// titles awaiting a web/OTT premiere still belong on a buzz-driven row.
+function heroBuzzParams(type, { india = false } = {}) {
+  const dateKey =
+    type === "movie" ? "primary_release_date_gte" : "first_air_date_gte";
+  const params = {
+    watch_region: "IN",
+    sort_by: "popularity.desc",
+    vote_count_gte: 5,
+    [dateKey]: monthsAgoISO(type === "movie" ? 180 : 365),
+  };
+  if (india) params.with_origin_country = "IN";
+  return params;
+}
+
+/**
+ * Build two candidate streams (Indian and global) from daily/weekly trending,
+ * a no-provider recent-buzz pass, and IN-provider discover. Trending/buzz
+ * candidates lead each group so provider availability cannot crowd them out.
+ */
 async function heroCandidates(type) {
   const params = heroParams(type);
-  const [trendResult, discoverResult] = await Promise.allSettled([
-    trending(type, "day"),
-    discover(type, params, 0),
+  const pages = Array.from({ length: HERO_SOURCE_PAGES }, (_, index) => index);
+  const buzzPages = Array.from({ length: HERO_BUZZ_PAGES }, (_, index) => index);
+  const indiaQueries = heroIndiaQueries(type);
+  const buzzGlobalParams = heroBuzzParams(type);
+  const buzzIndiaParams = heroBuzzParams(type, { india: true });
+
+  const [
+    trendPages,
+    weekTrendPages,
+    freshPages,
+    indiaPages,
+    buzzGlobalPages,
+    buzzIndiaPages,
+  ] = await Promise.all([
+    runWithConcurrency(pages, 3, async (index) => {
+      try {
+        return await trending(type, "day", index + 1);
+      } catch (error) {
+        console.error(
+          `[hero] trending ${type} page ${index + 1} failed: ${error.message}`
+        );
+        return [];
+      }
+    }),
+    runWithConcurrency([0], 1, async () => {
+      try {
+        return await trending(type, "week", 1);
+      } catch (error) {
+        console.error(`[hero] weekly trending ${type} failed: ${error.message}`);
+        return [];
+      }
+    }),
+    runWithConcurrency(pages, 3, async (index) => {
+      try {
+        return (await discover(type, params, index * PAGE_SIZE)).results;
+      } catch (error) {
+        console.error(
+          `[hero] discover ${type} page ${index + 1} failed: ${error.message}`
+        );
+        return [];
+      }
+    }),
+    Promise.all(
+      indiaQueries.map((indiaParams) =>
+        runWithConcurrency(pages, 3, async (index) => {
+          try {
+            return (await discover(type, indiaParams, index * PAGE_SIZE)).results;
+          } catch (error) {
+            console.error(
+              `[hero] India discover ${type} page ${index + 1} failed: ${error.message}`
+            );
+            return [];
+          }
+        })
+      )
+    ),
+    runWithConcurrency(buzzPages, 2, async (index) => {
+      try {
+        return (
+          await discover(type, buzzGlobalParams, index * PAGE_SIZE)
+        ).results;
+      } catch (error) {
+        console.error(
+          `[hero] buzz discover ${type} page ${index + 1} failed: ${error.message}`
+        );
+        return [];
+      }
+    }),
+    runWithConcurrency(buzzPages, 2, async (index) => {
+      try {
+        return (
+          await discover(type, buzzIndiaParams, index * PAGE_SIZE)
+        ).results;
+      } catch (error) {
+        console.error(
+          `[hero] India buzz discover ${type} page ${index + 1} failed: ${error.message}`
+        );
+        return [];
+      }
+    }),
   ]);
 
-  const trend =
-    trendResult.status === "fulfilled" ? trendResult.value : [];
-  const fresh =
-    discoverResult.status === "fulfilled" ? discoverResult.value.results : [];
+  const trend = trendPages.flat();
+  const weekTrend = weekTrendPages.flat();
+  const fresh = freshPages.flat();
+  const india = indiaPages.flat(2);
+  const buzzGlobal = buzzGlobalPages.flat();
+  const buzzIndia = buzzIndiaPages.flat();
 
-  if (trendResult.status === "rejected") {
-    console.error(
-      `[hero] trending ${type} failed: ${trendResult.reason?.message}`
-    );
+  const groups = { indian: [], global: [] };
+  const byId = new Map();
+  const today = todayISO();
+  const releaseKey = type === "movie" ? "release_date" : "first_air_date";
+
+  function valid(item) {
+    if (!item || !item.id) return false;
+    const releaseDate = item[releaseKey];
+    return !(releaseDate && releaseDate > today);
   }
-  if (discoverResult.status === "rejected") {
-    console.error(
-      `[hero] discover ${type} failed: ${discoverResult.reason?.message}`
-    );
+
+  function add(item, flags = {}, forceIndian = false) {
+    if (!valid(item)) return;
+    const existing = byId.get(item.id);
+    if (existing) {
+      if (flags.trending) existing.trending = true;
+      if (flags.weekTrending) existing.weekTrending = true;
+      if (flags.buzz) existing.buzz = true;
+      if (
+        flags.trendRank &&
+        (!existing.trendRank || flags.trendRank < existing.trendRank)
+      ) {
+        existing.trendRank = flags.trendRank;
+      }
+      if (
+        flags.weekTrendRank &&
+        (!existing.weekTrendRank ||
+          flags.weekTrendRank < existing.weekTrendRank)
+      ) {
+        existing.weekTrendRank = flags.weekTrendRank;
+      }
+      return;
+    }
+    const indian = forceIndian || isIndianItem(item);
+    const entry = {
+      item,
+      trending: Boolean(flags.trending),
+      weekTrending: Boolean(flags.weekTrending),
+      buzz: Boolean(flags.buzz),
+      trendRank: flags.trendRank || null,
+      weekTrendRank: flags.weekTrendRank || null,
+      indian,
+    };
+    byId.set(item.id, entry);
+    groups[indian ? "indian" : "global"].push(entry);
   }
+
+  trend.forEach((item, index) =>
+    add(item, { trending: true, trendRank: index + 1 })
+  );
+  weekTrend.forEach((item, index) =>
+    add(item, { weekTrending: true, weekTrendRank: index + 1 })
+  );
+
+  const buzzEntries = [];
+  const buzzSeen = new Set();
+  function addBuzzCandidate(item, forceIndian) {
+    if (!valid(item) || buzzSeen.has(item.id)) return;
+    buzzSeen.add(item.id);
+    buzzEntries.push({ item, forceIndian });
+  }
+  buzzGlobal.forEach((item) => addBuzzCandidate(item, false));
+  buzzIndia.forEach((item) => addBuzzCandidate(item, true));
+
+  for (const { item } of buzzEntries) {
+    const existing = byId.get(item.id);
+    if (existing) existing.buzz = true;
+  }
+  const addedBuzz = { indian: 0, global: 0 };
+  for (const { item, forceIndian } of buzzEntries) {
+    if (byId.has(item.id)) continue;
+    const groupKey =
+      forceIndian || isIndianItem(item) ? "indian" : "global";
+    if (addedBuzz[groupKey] >= HERO_BUZZ_PER_GROUP) continue;
+    add(item, { buzz: true }, forceIndian);
+    addedBuzz[groupKey] += 1;
+  }
+
+  fresh.forEach((item) => add(item));
+  india.forEach((item) => add(item, {}, true));
 
   const out = [];
-  const seen = new Set();
-  const today = todayISO();
-  const max = Math.max(trend.length, fresh.length);
+  const max = Math.max(groups.indian.length, groups.global.length);
   for (let i = 0; i < max; i += 1) {
-    for (const [item, isTrending] of [
-      [trend[i], true],
-      [fresh[i], false],
-    ]) {
-      if (!item || !item.id || seen.has(item.id)) continue;
-      const releaseDate =
-        type === "movie" ? item.release_date : item.first_air_date;
-      if (releaseDate && releaseDate > today) continue;
-      seen.add(item.id);
-      out.push({ item, trending: isTrending });
-    }
+    if (groups.indian[i]) out.push(groups.indian[i]);
+    if (groups.global[i]) out.push(groups.global[i]);
   }
   return out.slice(0, HERO_ENRICH_LIMIT);
 }
@@ -335,14 +513,16 @@ function heroScore(entry, type) {
 
   let score = Number(detail.popularity) || 0;
   if (recent) score += 10000;
-  if (entry.trending) score += 500;
+  if (entry.trending) score += 6000;
+  if (entry.weekTrending) score += 3000;
+  if (entry.trendRank) score += Math.max(0, 1000 - entry.trendRank * 20);
+  if (entry.weekTrendRank) score += Math.max(0, 500 - entry.weekTrendRank * 10);
+  if (entry.buzz && !entry.trending && !entry.weekTrending) score += 2500;
   if (platformRank >= 0) score += 1000 - platformRank * 10;
   return score;
 }
 
-async function buildHeroCatalog(def, skip) {
-  if (skip > 0) return [];
-
+async function buildHeroCatalog(def) {
   const type = def.type === "series" ? "series" : "movie";
   const candidates = await heroCandidates(type);
   const enriched = [];
@@ -374,9 +554,17 @@ async function buildHeroCatalog(def, skip) {
                 },
               }
             : detail;
+          if (type === "series" && entry.indian && isBroadcastIndianSeries(merged)) {
+            return null;
+          }
           return {
             detail: merged,
             trending: entry.trending,
+            weekTrending: entry.weekTrending,
+            buzz: entry.buzz,
+            trendRank: entry.trendRank,
+            weekTrendRank: entry.weekTrendRank,
+            indian: Boolean(entry.indian),
             provider: detectProvider(merged),
           };
         } catch (error) {
@@ -389,25 +577,58 @@ async function buildHeroCatalog(def, skip) {
     );
     enriched.push(...resolved.filter(Boolean));
 
-    const platformCount = enriched.filter((entry) =>
-      HERO_PLATFORMS.includes(entry.provider)
-    ).length;
-    // Enough strong candidates; no need to spend more detail calls.
-    if (platformCount >= HERO_SIZE + 2) break;
+    const indianCount = enriched.filter((entry) => entry.indian).length;
+    const globalCount = enriched.length - indianCount;
+    // Keep ranking a little beyond both quotas so streaming candidates and
+    // buzz candidates compete on the same score instead of provider status.
+    if (
+      (indianCount >= HERO_INDIA_QUOTA + HERO_ENRICH_BUFFER &&
+        globalCount >= HERO_GLOBAL_QUOTA + HERO_ENRICH_BUFFER) ||
+      enriched.length >= HERO_ENRICH_STOP
+    ) {
+      break;
+    }
   }
 
   const byScore = (a, b) => heroScore(b, type) - heroScore(a, type);
-  const preferred = enriched
-    .filter((entry) => HERO_PLATFORMS.includes(entry.provider))
+  const rankedIndia = enriched
+    .filter((entry) => entry.indian)
     .sort(byScore);
-  const others = enriched
-    .filter((entry) => !HERO_PLATFORMS.includes(entry.provider))
+  const rankedGlobal = enriched
+    .filter((entry) => !entry.indian)
     .sort(byScore);
 
-  // Guarantee a full chart even when TMDB has no IN offer for a title.
-  return [...preferred, ...others]
-    .slice(0, HERO_SIZE)
-    .map((entry) => heroMeta(entry.detail, type, entry.provider));
+  // Alternate India/global slots and cap each group at its quota. If one side
+  // is thin, the other backfills so the row still reaches 50 when possible.
+  const queues = {
+    indian: { items: rankedIndia, index: 0, quota: HERO_INDIA_QUOTA },
+    global: { items: rankedGlobal, index: 0, quota: HERO_GLOBAL_QUOTA },
+  };
+  const selected = [];
+  for (let slot = 0; slot < HERO_SIZE; slot += 1) {
+    const preferredKey = slot % 2 === 0 ? "indian" : "global";
+    const fallbackKey = preferredKey === "indian" ? "global" : "indian";
+    let key = preferredKey;
+    const preferredQueue = queues[key];
+    if (
+      preferredQueue.index >= preferredQueue.quota ||
+      preferredQueue.index >= preferredQueue.items.length
+    ) {
+      key = fallbackKey;
+    }
+    const queue = queues[key];
+    if (queue.index >= queue.items.length) {
+      const other = queues[key === "indian" ? "global" : "indian"];
+      if (other.index >= other.items.length) break;
+      selected.push(other.items[other.index]);
+      other.index += 1;
+    } else {
+      selected.push(queue.items[queue.index]);
+      queue.index += 1;
+    }
+  }
+
+  return selected.map((entry) => heroMeta(entry.detail, type, entry.provider));
 }
 
 const ANIME_GENRE = "16";
@@ -483,6 +704,10 @@ const INDIAN_LANGUAGES = new Set([
 
 function isIndianLanguage(item) {
   return INDIAN_LANGUAGES.has(item.original_language);
+}
+
+function isIndianItem(item) {
+  return isIndianLanguage(item) || (item.origin_country || []).includes("IN");
 }
 
 function segmentQuery(keys, segment) {
@@ -736,7 +961,7 @@ async function buildPlatformPool(def, { relaxed = false } = {}) {
 }
 
 /** Stable pooled pagination for home rows that must stay OTT-originals only. */
-async function ottSeriesResults(def, skip) {
+async function ottSeriesResults(def, skip, { force = false } = {}) {
   const { getOrFetch } = require("./cacheWorker");
   const { items } = await getOrFetch(
     `ott_pool_${def.id}`,
@@ -749,12 +974,12 @@ async function ottSeriesResults(def, skip) {
       console.log(`[ott-pool] ${def.id} -> ${pool.length}`);
       return { items: pool };
     },
-    { ttlMs: POOL_TTL_MS }
+    { ttlMs: POOL_TTL_MS, force }
   );
   return items.slice(skip, skip + PAGE_SIZE);
 }
 
-async function platformResults(def, skip, { relaxed = false } = {}) {
+async function platformResults(def, skip, { relaxed = false, force = false } = {}) {
   const { getOrFetch } = require("./cacheWorker");
   const cacheKey = `platform_pool_${def.type}_${def.id}_${
     relaxed ? "relaxed" : "normal"
@@ -770,15 +995,16 @@ async function platformResults(def, skip, { relaxed = false } = {}) {
       );
       return { items: pool };
     },
-    { ttlMs: POOL_TTL_MS }
+    { ttlMs: POOL_TTL_MS, force }
   );
   return items.slice(skip, skip + PAGE_SIZE);
 }
 
-async function queryWithFallbacks(def, skip) {
+async function queryWithFallbacks(def, skip, options = {}) {
   const params = platformParams(def, def.params);
+  const force = Boolean(options.force);
   let results = def.platform
-    ? await platformResults(def, skip)
+    ? await platformResults(def, skip, { force })
     : (await discover(def.type, params, skip)).results;
 
   // A filtered platform pool can run out before 4 full pages. Do not fall
@@ -789,7 +1015,10 @@ async function queryWithFallbacks(def, skip) {
   if (results.length < SPARSE_THRESHOLD && !exhaustedPlatformPage) {
     try {
       if (def.platform) {
-        const relaxed = await platformResults(def, skip, { relaxed: true });
+        const relaxed = await platformResults(def, skip, {
+          relaxed: true,
+          force,
+        });
         if (relaxed.length > results.length) results = relaxed;
       } else {
         const relaxed = await discover(def.type, relaxedParams(params), skip);
@@ -886,14 +1115,14 @@ async function curatedMetas(def) {
   return resolved;
 }
 
-async function buildDiscoverCatalog(def, skip) {
+async function buildDiscoverCatalog(def, skip, options = {}) {
   // Platform rows rank purely on popularity/recency; curated anchors are only
   // used for the Indian binge home row where they represent the theme.
   const curated =
     skip === 0 && !def.platform ? await curatedMetas(def) : [];
   const results = def.ottOnly
-    ? await ottSeriesResults(def, skip)
-    : await queryWithFallbacks(def, skip);
+    ? await ottSeriesResults(def, skip, options)
+    : await queryWithFallbacks(def, skip, options);
   const discovered = dedupeById(results.map((item) => toMeta(def.type, item)));
 
   if (!curated.length) return discovered;
@@ -968,15 +1197,15 @@ async function buildMdblistCatalog(def, skip) {
   }
 }
 
-async function fetchCatalog(def, skip) {
-  if (def.source === "hero") return buildHeroCatalog(def, skip);
+async function fetchCatalog(def, skip, options = {}) {
+  if (def.source === "hero") return buildHeroCatalog(def);
 
   if (def.source === "mdblist") {
     const mdblistMetas = await buildMdblistCatalog(def, skip);
     if (mdblistMetas) return mdblistMetas;
   }
 
-  return buildDiscoverCatalog(def, skip);
+  return buildDiscoverCatalog(def, skip, options);
 }
 
 async function getCatalog(type, id, skip = 0, options = {}) {
@@ -985,9 +1214,21 @@ async function getCatalog(type, id, skip = 0, options = {}) {
 
   const normalizedSkip = Number.isFinite(skip) && skip > 0 ? Math.floor(skip) : 0;
   const { getOrFetch } = require("./cacheWorker");
+
+  // Hero/trending rows cache one ranked list and slice pages from it, so the
+  // carousel and later pages share the same order and daily refresh.
+  if (def.source === "hero") {
+    const { metas } = await getOrFetch(
+      `hero_pool_${HERO_CACHE_VERSION}_${type}_${id}`,
+      async () => ({ metas: await buildHeroCatalog(def) }),
+      options
+    );
+    return metas.slice(normalizedSkip, normalizedSkip + PAGE_SIZE);
+  }
+
   const { metas } = await getOrFetch(
     `catalog_${type}_${id}_${normalizedSkip}`,
-    async () => ({ metas: await fetchCatalog(def, normalizedSkip) }),
+    async () => ({ metas: await fetchCatalog(def, normalizedSkip, options) }),
     options
   );
   return metas;

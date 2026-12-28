@@ -11,6 +11,7 @@ services:
       - "7000"
     volumes:
       - ./data/cache:/app/cache
+      - ./public/live:/app/public/live
     networks:
       - router
     healthcheck:

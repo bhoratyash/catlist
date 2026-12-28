@@ -177,10 +177,11 @@ async function images(type, id) {
 }
 
 /** TMDB daily trending list (global; callers filter for India availability). */
-async function trending(type, window = "day") {
+async function trending(type, window = "day", page = 1) {
   const media = normalizeMediaType(type);
   const data = await tmdb(`/trending/${media}/${window}`, {
     language: "en-US",
+    page,
   });
   return data.results || [];
 }

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live TV — Catlist</title>
+  <meta name="description" content="Browse every Jio TV channel in the Catlist lineup and watch live in your browser.">
+  <meta name="theme-color" content="#FFA033">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="preload" href="/site/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site/landing.css?v={{CSS_VERSION}}">
+  <link rel="stylesheet" href="/site/tv.css?v={{TV_CSS_VERSION}}">
+</head>
+<body class="tv-page">
+  <div class="page-grid" aria-hidden="true"></div>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Catlist home">
+      <img class="brand-logo" src="/logo.png" width="40" height="40" alt="">
+      <span class="brand-name">CATLIST</span>
+    </a>
+    <nav class="header-nav" aria-label="Live TV links">
+      <a href="/">Home</a>
+      <a href="/live/jiotv.m3u" target="_blank" rel="noopener">Playlist ↗</a>
+      <a href="/live/epg.xml.gz" target="_blank" rel="noopener">EPG ↗</a>
+    </nav>
+    <div class="header-badge">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>LIVE TV</span>
+    </div>
+  </header>
+
+  <main class="tv-main">
+    <section class="tv-intro" aria-labelledby="tv-title">
+      <div class="tv-intro-copy">
+        <p class="eyebrow">Jio TV · browser player</p>
+        <h1 id="tv-title">All channels. <span>One screen.</span></h1>
+        <p class="tv-subtitle">Pick a channel to start watching. <span id="channel-count">Loading channels…</span></p>
+      </div>
+      <label class="tv-search">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+        <span class="sr-only">Search channels</span>
+        <input id="channel-search" type="search" placeholder="Search channels or groups…" autocomplete="off" spellcheck="false">
+      </label>
+    </section>
+
+    <section class="tv-workspace" aria-label="Live TV player and channels">
+      <aside class="player-panel" aria-label="Video player">
+        <div class="player-frame">
+          <video id="player" class="player-video" controls playsinline preload="none"></video>
+          <div id="player-placeholder" class="player-placeholder">
+            <img src="/logo.png" width="56" height="56" alt="">
+            <p>Choose a channel to start watching</p>
+          </div>
+          <div id="player-loading" class="player-overlay" hidden>
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <span id="player-loading-text">Tuning in…</span>
+          </div>
+        </div>
+
+        <div class="now-playing">
+          <div class="now-info">
+            <span class="now-logo-wrap">
+              <img id="now-logo" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+              <span id="now-logo-fallback" class="now-logo-fallback" aria-hidden="true">TV</span>
+            </span>
+            <div class="now-text">
+              <p class="now-kicker">Now playing</p>
+              <h2 id="now-title">Nothing playing yet</h2>
+              <p id="now-meta">Pick any channel below to start.</p>
+            </div>
+          </div>
+          <button id="reload-stream" class="tv-btn" type="button" disabled>Reload stream</button>
+        </div>
+
+        <p id="player-error" class="player-error" role="alert" hidden></p>
+        <p class="player-note">Playback is proxied through Catlist so HTTPS streams work in the browser. A channel may occasionally be offline or geo-blocked upstream.</p>
+      </aside>
+
+      <section class="channels-panel" aria-labelledby="channels-heading">
+        <div class="channels-head">
+          <div>
+            <p class="eyebrow">Channel list</p>
+            <h2 id="channels-heading">Browse all channels</h2>
+          </div>
+          <p id="results-count" class="results-count" aria-live="polite"></p>
+        </div>
+
+        <div id="group-chips" class="group-chips" role="group" aria-label="Filter channels by category"></div>
+
+        <div id="channel-grid" class="channel-grid"></div>
+        <p id="channels-empty" class="channels-empty" hidden>No channels match your search.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer tv-footer">
+    <div class="footer-brand">
+      <img src="/logo.png" alt="" width="22" height="22">
+      <span>CATLIST</span>
+    </div>
+    <p><a href="/">Back to dashboard</a> · <a href="/live/jiotv.m3u" target="_blank" rel="noopener">Open M3U playlist</a></p>
+  </footer>
+
+  <template id="channel-card-template">
+    <button class="channel-card" type="button" aria-pressed="false">
+      <span class="channel-logo-wrap">
+        <img class="channel-logo" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" decoding="async" referrerpolicy="no-referrer">
+        <span class="channel-logo-fallback" aria-hidden="true"></span>
+      </span>
+      <span class="channel-info">
+        <span class="channel-name"></span>
+        <span class="channel-group"></span>
+      </span>
+      <span class="channel-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor">
+          <path d="M8 5.5v13l11-6.5z"/>
+        </svg>
+      </span>
+    </button>
+  </template>
+
+  <script src="/site/vendor/hls.min.js?v={{HLS_VERSION}}" defer></script>
+  <script src="/site/tv.js?v={{TV_JS_VERSION}}" defer></script>
+</body>
+</html>
